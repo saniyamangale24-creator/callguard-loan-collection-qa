@@ -1,0 +1,16 @@
+target,task,target_name,approach,approach_name,n,accuracy,precision,recall,f1,tp,fp,fn,tn,avg_latency_ms,cost_per_1k_calls_usd,avg_input_tokens,avg_output_tokens,fp_ids,fn_ids
+agent_profanity,profanity,Agent profanity,regex,Regex,100,1.0,1.0,1.0,1.0,15,0,0,85,0.4588,0.0,0.0,0.0,,
+customer_profanity,profanity,Customer profanity,regex,Regex,100,1.0,1.0,1.0,1.0,15,0,0,85,0.4588,0.0,0.0,0.0,,
+privacy_violation,privacy,Privacy violation,regex,Regex,100,1.0,1.0,1.0,1.0,20,0,0,80,0.1197,0.0,0.0,0.0,,
+agent_profanity,profanity,Agent profanity,ml_call_cv,"ML (5-fold CV, grouped by call)",100,1.0,1.0,1.0,1.0,15,0,0,85,2.9277,0.0,0.0,0.0,,
+customer_profanity,profanity,Customer profanity,ml_call_cv,"ML (5-fold CV, grouped by call)",100,1.0,1.0,1.0,1.0,15,0,0,85,2.9277,0.0,0.0,0.0,,
+privacy_violation,privacy,Privacy violation,ml_call_cv,"ML (5-fold CV, grouped by call)",100,0.99,0.9524,1.0,0.9756,20,1,0,79,8.9895,0.0,0.0,0.0,CALL_0062,
+agent_profanity,profanity,Agent profanity,ml_template_cv,"ML (5-fold CV, grouped by template)",100,1.0,1.0,1.0,1.0,15,0,0,85,2.9277,0.0,0.0,0.0,,
+customer_profanity,profanity,Customer profanity,ml_template_cv,"ML (5-fold CV, grouped by template)",100,0.85,0.5,0.3333,0.4,5,5,10,80,2.9277,0.0,0.0,0.0,CALL_0003 CALL_0020 CALL_0046 CALL_0086 CALL_0097,CALL_0002 CALL_0016 CALL_0029 CALL_0030 CALL_0035 CALL_0040 CALL_0068 CALL_0088 CALL_0092 CALL_0100
+privacy_violation,privacy,Privacy violation,ml_template_cv,"ML (5-fold CV, grouped by template)",100,0.8,0.5,1.0,0.6667,20,20,0,60,8.9895,0.0,0.0,0.0,CALL_0021 CALL_0022 CALL_0028 CALL_0034 CALL_0039 CALL_0042 CALL_0054 CALL_0062 CALL_0063 CALL_0075 CALL_0076 CALL_0077 CALL_0079 CALL_0082 CALL_0087 CALL_0089 CALL_0090 CALL_0091 CALL_0094 CALL_0099,
+agent_profanity,profanity,Agent profanity,ml_holdout,ML (30% held-out calls),30,1.0,1.0,1.0,1.0,5,0,0,25,2.9277,0.0,0.0,0.0,,
+customer_profanity,profanity,Customer profanity,ml_holdout,ML (30% held-out calls),30,1.0,1.0,1.0,1.0,4,0,0,26,2.9277,0.0,0.0,0.0,,
+privacy_violation,privacy,Privacy violation,ml_holdout,ML (30% held-out calls),30,1.0,1.0,1.0,1.0,6,0,0,24,8.9895,0.0,0.0,0.0,,
+agent_profanity,profanity,Agent profanity,llm,LLM,100,1.0,1.0,1.0,1.0,15,0,0,85,4218.0644,0.5105,1029.59,80.64,,
+customer_profanity,profanity,Customer profanity,llm,LLM,100,1.0,1.0,1.0,1.0,15,0,0,85,4218.0644,0.5105,1029.59,80.64,,
+privacy_violation,privacy,Privacy violation,llm,LLM,100,1.0,1.0,1.0,1.0,20,0,0,80,3874.4281,0.5138,1071.59,76.93,,

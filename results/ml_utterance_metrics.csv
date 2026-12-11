@@ -1,0 +1,13 @@
+scheme,model,n_turns,positives,precision,recall,f1
+"regex (rules, all turns)",profane,790,62,1.0,1.0,1.0
+"regex (rules, all turns)",disclosure,790,110,0.991,1.0,0.9955
+"regex (rules, all turns)",verification,790,187,1.0,1.0,1.0
+ml call-grouped CV,profane,790,62,1.0,1.0,1.0
+ml call-grouped CV,disclosure,790,110,1.0,1.0,1.0
+ml call-grouped CV,verification,790,187,1.0,0.9947,0.9973
+ml template-grouped CV,profane,790,62,0.8718,0.5484,0.6733
+ml template-grouped CV,disclosure,790,110,0.885,0.9091,0.8969
+ml template-grouped CV,verification,790,187,0.9128,0.8396,0.8747
+ml hold-out,profane,237,19,1.0,1.0,1.0
+ml hold-out,disclosure,237,32,1.0,1.0,1.0
+ml hold-out,verification,237,55,1.0,1.0,1.0

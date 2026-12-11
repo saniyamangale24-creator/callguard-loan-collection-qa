@@ -1,0 +1,17 @@
+task,model,est_input_tokens,assumed_output_tokens,est_cost_per_1k_calls_usd
+profanity,gemini-3.5-flash-lite,822,80,0.4467
+profanity,gemini-2.5-flash,822,80,0.4467
+profanity,gemini-2.5-flash-lite,822,80,0.1142
+profanity,gemini-2.0-flash,822,80,0.1142
+profanity,llama-3.3-70b-versatile,822,80,0.5483
+profanity,llama-3.1-8b-instant,822,80,0.0475
+profanity,gpt-4o-mini,822,80,0.1713
+profanity,gpt-4.1-mini,822,80,0.4569
+privacy,gemini-3.5-flash-lite,914,80,0.4741
+privacy,gemini-2.5-flash,914,80,0.4741
+privacy,gemini-2.5-flash-lite,914,80,0.1234
+privacy,gemini-2.0-flash,914,80,0.1234
+privacy,llama-3.3-70b-versatile,914,80,0.6023
+privacy,llama-3.1-8b-instant,914,80,0.0521
+privacy,gpt-4o-mini,914,80,0.1851
+privacy,gpt-4.1-mini,914,80,0.4935

@@ -2,6 +2,7 @@
 
 Detects **profane or abusive language** (agent and customer reported separately) and **privacy-compliance violations** (the agent shares financial details before verifying identity) in loan-collection call transcripts. Each task is solved three ways, **rule-based (regex)**, **machine learning** and **LLM**. All three are evaluated against hand-labelled ground truth and served in a Streamlit app.
 
+- 🚀 **Live app: https://callguard-loan-calls.streamlit.app**
 - 📄 Technical report: [report/report.pdf](report/report.pdf) (source: [report/report.md](report/report.md))
 - 🏷️ Labelling guidelines: [docs/labeling_guidelines.md](docs/labeling_guidelines.md)
 - 📊 Results: [results/](results/): metrics, confusion matrices, per-call predictions, FP/FN analysis, flagged call lists

@@ -138,22 +138,25 @@ Cloud, or switch to <b>Regex</b> or <b>ML</b>.</div>""", unsafe_allow_html=True)
     elif error:
         st.error(error)
     elif result is not None:
-        left, right = st.columns([1.15, 1], gap="medium")
+        st.markdown(ui.verdict_banner(result, detectors.TASKS[task], detectors.APPROACHES[approach]),
+                    unsafe_allow_html=True)
+        left, right = st.columns([1.3, 1], gap="medium")
         with left:
-            st.markdown(ui.verdict_card(result, detectors.TASKS[task], detectors.APPROACHES[approach]),
-                        unsafe_allow_html=True)
             if task == "privacy":
                 st.markdown(ui.panel("Disclosure vs. verification", ui.privacy_timeline(utterances, result),
                                      note="turn order"), unsafe_allow_html=True)
-            if result.details.get("rationale"):
-                note = (f'{ui.esc(str(result.details.get("model")))} · {result.details.get("input_tokens")} in / '
-                        f'{result.details.get("output_tokens")} out tokens')
-                st.markdown(ui.panel("LLM rationale", f'<div class="rationale">{ui.esc(result.details["rationale"])}</div>',
-                                     note=note), unsafe_allow_html=True)
-        with right:
+            else:
+                st.markdown(ui.speaker_breakdown(result), unsafe_allow_html=True)
             n_ev = len(result.evidence)
             st.markdown(ui.panel("Supporting evidence", ui.evidence_cards(result.evidence),
                                  note=f"{n_ev} turn{'s' if n_ev != 1 else ''}", pad=False), unsafe_allow_html=True)
+        with right:
+            if result.details.get("rationale"):
+                note = (f'{ui.esc(str(result.details.get("model")))} · {result.details.get("input_tokens")} in / '
+                        f'{result.details.get("output_tokens")} out')
+                st.markdown(ui.panel("LLM rationale", f'<div class="rationale">{ui.esc(result.details["rationale"])}</div>',
+                                     note=note), unsafe_allow_html=True)
+            st.markdown(ui.call_overview(utterances, result), unsafe_allow_html=True)
 
     if compare:
         rows = []

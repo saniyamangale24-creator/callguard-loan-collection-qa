@@ -34,7 +34,7 @@ CSS = """
   --amber:#B54708; --amber-soft:#FFFAEB; --amber-line:#FEDF89;
   --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-.block-container { padding-top: 3.4rem; padding-bottom: 3rem; max-width: 1160px; }
+.block-container { padding-top: 4.4rem; padding-bottom: 3rem; max-width: 1160px; }
 [data-testid="stSidebar"] { border-right: 1px solid var(--line); }
 [data-testid="stSidebar"] .block-container, [data-testid="stSidebarUserContent"] { padding-top: 1.2rem; }
 .mono { font-family: var(--mono); font-feature-settings: "tnum"; }
@@ -173,7 +173,50 @@ mark { padding: 0 .15rem; border-radius: 3px; font-weight: 600; background: #FEF
 .section-label { font-size: .78rem; font-weight: 600; color: var(--ink-2); margin: 1.2rem 0 .55rem; }
 .footer { color: var(--ink-3); font-size: .75rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
+/* verdict banner */
+.banner { display:grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 1.1rem; align-items: center;
+  padding: 1.15rem 1.25rem; }
+.banner-icon { width: 44px; height: 44px; border-radius: 10px; display:grid; place-items:center; border: 1px solid; }
+.banner-icon.bad { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
+.banner-icon.good { color: var(--green); background: var(--green-soft); border-color: var(--green-line); }
+.banner-kicker { display:flex; align-items:center; gap:.55rem; flex-wrap: wrap; font-size: .75rem; color: var(--ink-3); }
+.banner-title { font-size: 1.22rem; font-weight: 650; letter-spacing: -.02em; color: var(--ink); margin-top: .3rem; line-height: 1.3; }
+.banner-sub { font-size: .83rem; color: var(--ink-2); margin-top: .15rem; }
+.banner-stats { display:flex; border: 1px solid var(--line-soft); border-radius: 8px; background: #FCFCFD; }
+.banner-stats .bs { padding: .55rem .95rem; border-left: 1px solid var(--line-soft); min-width: 92px; }
+.banner-stats .bs:first-child { border-left: none; }
+.bs-label { font-size: .68rem; color: var(--ink-3); font-weight: 500; }
+.bs-value { font-family: var(--mono); font-size: 1.02rem; color: var(--ink); margin-top: .1rem; font-feature-settings: "tnum"; }
+.bs-sub { font-size: .66rem; color: var(--ink-3); }
+
+/* speaker breakdown */
+.sp-row { display:grid; grid-template-columns: 7rem minmax(0,1fr) auto; gap: .9rem; align-items:center;
+  padding: .8rem 1.1rem; border-top: 1px solid var(--line-soft); font-size: .85rem; }
+.sp-row:first-child { border-top: none; }
+.sp-name { font-weight: 600; color: var(--ink); display:flex; align-items:center; gap:.5rem; }
+.sp-desc { color: var(--ink-2); font-size: .8rem; }
+.sp-desc .mono { color: var(--ink); }
+
+/* call overview */
+.ov-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .2rem; margin-bottom: 1rem; }
+.ov-grid div span { display:block; }
+.ov-k { font-size: .7rem; color: var(--ink-3); font-weight: 500; }
+.ov-v { font-family: var(--mono); font-size: 1.02rem; color: var(--ink); margin-top: .1rem; }
+.split { display:flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--subtle); gap: 2px; }
+.split .a { background: var(--accent); } .split .c { background: #A1A1AA; }
+.split-legend { display:flex; justify-content: space-between; font-size: .74rem; color: var(--ink-2); margin-top: .45rem; }
+.split-legend i { width:8px; height:8px; border-radius:2px; display:inline-block; margin-right:.35rem; }
+.split-legend .mono { color: var(--ink); }
+.ov-section { font-size: .7rem; color: var(--ink-3); font-weight: 500; margin-bottom: .45rem; }
+.minimap { display:flex; gap: 3px; margin-top: 1rem; }
+.minimap span { flex: 1; height: 26px; border-radius: 3px; background: #EEF0FF; border: 1px solid #DEE1FF; }
+.minimap span.c { background: var(--subtle); border-color: var(--line); }
+.minimap span.f-red { background: #FEE4E2; border-color: #FDA29B; } .minimap span.f-amber { background: #FEF0C7; border-color: #FEC84B; }
+.minimap span.f-green { background: #DCFAE6; border-color: #75E0A7; }
+
 /* streamlit chrome */
+[data-testid="stHeader"] { background: rgba(250,250,250,.85); backdrop-filter: saturate(180%) blur(6px);
+  border-bottom: 1px solid var(--line-soft); }
 [data-baseweb="tab-list"] { gap: 1.4rem; border-bottom: 1px solid var(--line); }
 [data-baseweb="tab"] { padding-left: 0; padding-right: 0; font-weight: 500; }
 [data-baseweb="tab"] p { font-size: .86rem; }
@@ -182,7 +225,9 @@ mark { padding: 0 .15rem; border-radius: 3px; font-weight: 600; background: #FEF
 [data-testid="stImage"] img { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 
 @media (max-width: 760px) {
-  .block-container { padding-top: 1.2rem; }
+  .banner { grid-template-columns: auto minmax(0,1fr); } .banner-stats { grid-column: 1 / -1; }
+  .banner-stats .bs { flex: 1; min-width: 0; }
+  .block-container { padding-top: 3.8rem; }
   .stats { grid-template-columns: 1fr; } .stat { border-left: none; border-top: 1px solid var(--line-soft); }
   .stat:first-child { border-top: none; }
   .log-row { grid-template-columns: 2rem minmax(0,1fr); } .log-row .t { display:none; }
@@ -404,3 +449,74 @@ def compare_table(rows: Sequence[tuple[str, str, Optional[DetectionResult], str]
 def compare_card(name: str, color: str, r: Optional[DetectionResult], note: str = "") -> str:
     """Single-approach comparison row (kept for compatibility; prefer :func:`compare_table`)."""
     return compare_table([(name, color, r, note)])
+
+
+ALERT_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 '
+             '1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>')
+CHECK_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 '
+             '4.5-5"/></svg>')
+
+
+def verdict_banner(r: DetectionResult, task_label: str, approach_label: str) -> str:
+    """Full-width result banner: icon, status, headline and key numbers."""
+    bad = r.present
+    if r.task == "profanity":
+        title = "Profane or abusive language detected" if bad else "No profane or abusive language"
+        sub = "Agent and customer are assessed separately; see the speaker breakdown below."
+    else:
+        title = ("Financial details shared before identity verification" if bad
+                 else "No disclosure before identity verification")
+        sub = "Compares the first financial disclosure with the turn where verification completed."
+    badge = f'<span class="badge {"bad" if bad else "good"}"><i></i>{"Present" if bad else "Not present"}</span>'
+    conf = f"{r.confidence:.0%}" if r.confidence is not None else "n/a"
+    conf_sub = "model estimate" if r.confidence is not None else "deterministic"
+    n = len(r.evidence)
+    cells = [("Confidence", conf, conf_sub),
+             ("Latency", _fmt_ms(r.latency_ms), "cached" if r.details.get("cached") else "per call"),
+             ("Evidence", str(n), f'turn{"s" if n != 1 else ""}')]
+    stats_html = "".join(f'<div class="bs"><div class="bs-label">{k}</div><div class="bs-value">{v}</div>'
+                         f'<div class="bs-sub">{sub_}</div></div>' for k, v, sub_ in cells)
+    return (f'<div class="panel"><div class="banner"><div class="banner-icon {"bad" if bad else "good"}">'
+            f'{ALERT_SVG if bad else CHECK_SVG}</div><div><div class="banner-kicker">{badge}'
+            f'<span>{esc(task_label)} · {esc(approach_label)}</span>{speaker_pill(r.speaker)}</div>'
+            f'<div class="banner-title">{title}</div><div class="banner-sub">{sub}</div></div>'
+            f'<div class="banner-stats">{stats_html}</div></div></div>')
+
+
+def speaker_breakdown(r: DetectionResult) -> str:
+    """Per-speaker profanity outcome with the flagged turns."""
+    rows = []
+    for spk, key in (("Agent", "agent_present"), ("Customer", "customer_present")):
+        hit = bool(r.details.get(key))
+        turns = [e.turn for e in r.evidence if e.speaker == spk]
+        badge = f'<span class="badge {"bad" if hit else "good"}"><i></i>{"Profane" if hit else "Clean"}</span>'
+        desc = (f'Flagged in turn{"s" if len(turns) != 1 else ""} <span class="mono">{", ".join(map(str, turns))}</span>'
+                if turns else ("Flagged" if hit else "No profane or abusive turns"))
+        note = "compliance risk" if spk == "Agent" else "customer behaviour"
+        rows.append(f'<div class="sp-row"><span class="sp-name">{speaker_pill(spk)}</span>'
+                    f'<span class="sp-desc">{desc}<br><span style="color:var(--ink-3)">{note}</span></span>{badge}</div>')
+    return panel("Speaker breakdown", "".join(rows), pad=False)
+
+
+def call_overview(utterances: list[Utterance], r: Optional[DetectionResult]) -> str:
+    """Talk-time split, turn counts and a turn-by-turn minimap of the call."""
+    a_t = [u for u in utterances if u.speaker == "Agent"]
+    c_t = [u for u in utterances if u.speaker != "Agent"]
+    a_s = sum(max(u.etime - u.stime, 0) for u in a_t)
+    c_s = sum(max(u.etime - u.stime, 0) for u in c_t)
+    tot = (a_s + c_s) or 1.0
+    avg = (a_s + c_s) / max(len(utterances), 1)
+    grid = (f'<div class="ov-grid"><div><span class="ov-k">Agent turns</span><span class="ov-v">{len(a_t)}</span></div>'
+            f'<div><span class="ov-k">Customer turns</span><span class="ov-v">{len(c_t)}</span></div>'
+            f'<div><span class="ov-k">Avg. turn</span><span class="ov-v">{avg:.1f} s</span></div></div>')
+    split = (f'<div class="ov-section">Talk time</div><div class="split"><div class="a" style="width:{a_s / tot * 100:.1f}%">'
+             f'</div><div class="c" style="width:{c_s / tot * 100:.1f}%"></div></div><div class="split-legend">'
+             f'<span><i style="background:var(--accent)"></i>Agent <span class="mono">{a_s / tot:.0%}</span></span>'
+             f'<span><i style="background:#A1A1AA"></i>Customer <span class="mono">{c_s / tot:.0%}</span></span></div>')
+    tones = {e.turn: LABEL_STYLE.get(e.label, ("", "gray"))[1] for e in (r.evidence if r else [])}
+    cells = "".join(f'<span class="{"" if u.speaker == "Agent" else "c"}{" f-" + tones[u.turn] if u.turn in tones else ""}" '
+                    f'title="Turn {u.turn} · {esc(u.speaker)}"></span>' for u in utterances)
+    minimap = f'<div class="ov-section" style="margin-top:1rem">Turn map</div><div class="minimap" style="margin-top:0">{cells}</div>'
+    return panel("Call overview", grid + split + minimap)

@@ -1,6 +1,6 @@
 [theme]
 base = "light"
-primaryColor = "#18181B"
+primaryColor = "#4F46E5"
 backgroundColor = "#FAFAFA"
 secondaryBackgroundColor = "#F4F4F5"
 textColor = "#18181B"
@@ -16,7 +16,7 @@ codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F4F4F5"
 textColor = "#18181B"
-primaryColor = "#18181B"
+primaryColor = "#4F46E5"
 borderColor = "#E4E4E7"
 
 [client]

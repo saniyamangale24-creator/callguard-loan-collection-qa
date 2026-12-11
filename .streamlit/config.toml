@@ -1,16 +1,23 @@
 [theme]
 base = "light"
-primaryColor = "#4F46E5"
-backgroundColor = "#F6F7FB"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#111827"
-font = "sans serif"
+primaryColor = "#18181B"
+backgroundColor = "#FAFAFA"
+secondaryBackgroundColor = "#F4F4F5"
+textColor = "#18181B"
+linkColor = "#4F46E5"
+borderColor = "#E4E4E7"
+showWidgetBorder = true
+baseRadius = "6px"
+baseFontSize = 14
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
 
 [theme.sidebar]
-backgroundColor = "#1E1B4B"
-secondaryBackgroundColor = "#2E2A6B"
-textColor = "#E5E7EB"
-primaryColor = "#A5B4FC"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F5"
+textColor = "#18181B"
+primaryColor = "#18181B"
+borderColor = "#E4E4E7"
 
 [client]
 toolbarMode = "minimal"

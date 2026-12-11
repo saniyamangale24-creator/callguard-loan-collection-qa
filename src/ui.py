@@ -1,127 +1,195 @@
-"""HTML/CSS rendering helpers for the Streamlit app (all user text is HTML-escaped)."""
+"""HTML/CSS rendering helpers for the Streamlit app (all user text is HTML-escaped).
+
+Visual language: neutral zinc palette, one ink colour for controls, status colours used
+only for meaning (red = violation, green = clear / verification, amber = disclosure),
+hairline borders, small radii and tabular monospace numbers.
+"""
 
 from __future__ import annotations
 
 import html
 import re
-from typing import Iterable, Optional
+from typing import Iterable, Optional, Sequence
 
 from src.common.schema import DetectionResult, Evidence
 from src.loader import Utterance
 
-LABEL_STYLE = {  # label -> (text, css class)
-    "profanity": ("Profanity", "tag-red"),
-    "disclosure": ("Financial disclosure", "tag-orange"),
-    "verification": ("Identity verification", "tag-green"),
+LABEL_STYLE = {  # label -> (text, tone)
+    "profanity": ("Profanity", "red"),
+    "disclosure": ("Financial disclosure", "amber"),
+    "verification": ("Identity verification", "green"),
 }
+
+SHIELD_SVG = ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+              'stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/>'
+              '<path d="M9 12l2 2 4-4"/></svg>')
 
 CSS = """
 <style>
 :root {
-  --brand: #4F46E5; --brand-2: #7C3AED; --ink: #111827; --ink-2: #6B7280; --line: #E5E7EB;
-  --card: #FFFFFF; --red: #DC3C3D; --red-bg: #FEF2F2; --green: #0A8F1F; --green-bg: #ECFDF3;
-  --orange: #C2410C; --orange-bg: #FFF7ED; --agent: #EEF2FF; --customer: #F3F4F6;
+  --bg:#FAFAFA; --surface:#FFFFFF; --subtle:#F4F4F5; --line:#E4E4E7; --line-soft:#F0F0F2;
+  --ink:#09090B; --ink-2:#52525B; --ink-3:#A1A1AA; --accent:#4F46E5;
+  --red:#D92D20; --red-soft:#FEF3F2; --red-line:#FECDCA;
+  --green:#067647; --green-soft:#ECFDF3; --green-line:#ABEFC6;
+  --amber:#B54708; --amber-soft:#FFFAEB; --amber-line:#FEDF89;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-.block-container { padding-top: 1.6rem; max-width: 1180px; }
-[data-testid="stSidebar"] { background: linear-gradient(180deg, #0F172A 0%, #1E1B4B 100%); }
-[data-testid="stSidebar"] code { background: rgba(165,180,252,.18); color: #C7D2FE; }
-[data-testid="stSidebar"] .side-step { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
-  color: #A5B4FC; font-weight: 700; margin: 1.1rem 0 .3rem; }
-.side-brand { display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem; }
-.side-logo { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:1.25rem;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 6px 18px rgba(79,70,229,.45); }
-.side-title { font-weight: 800; font-size: 1.1rem; line-height: 1.1; }
-.side-sub { font-size: .75rem; color: #A5B4FC !important; }
+.block-container { padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1160px; }
+[data-testid="stSidebar"] { border-right: 1px solid var(--line); }
+[data-testid="stSidebar"] .block-container, [data-testid="stSidebarUserContent"] { padding-top: 1.2rem; }
+.mono { font-family: var(--mono); font-feature-settings: "tnum"; }
 
-.hero { border-radius: 22px; padding: 1.6rem 1.9rem; color: white; margin-bottom: 1.2rem;
-  background: radial-gradient(1200px 300px at 85% -40%, rgba(255,255,255,.25), transparent),
-              linear-gradient(120deg, #312E81 0%, #4F46E5 45%, #7C3AED 100%);
-  box-shadow: 0 18px 40px -18px rgba(79,70,229,.65); }
-.hero h1 { font-size: 1.85rem; margin: 0 0 .25rem; font-weight: 800; letter-spacing: -.02em; color: white; }
-.hero p { margin: 0; opacity: .88; font-size: .98rem; }
-.chips { margin-top: .9rem; display:flex; gap:.45rem; flex-wrap: wrap; }
-.chip { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); border-radius: 999px;
-  padding: .22rem .7rem; font-size: .78rem; font-weight: 600; backdrop-filter: blur(6px); }
+/* sidebar */
+.brand { display:flex; align-items:center; gap:.6rem; padding-bottom: 1rem; margin-bottom: .4rem;
+  border-bottom: 1px solid var(--line); }
+.brand-mark { width:28px; height:28px; border-radius:7px; background: var(--ink); color:#fff;
+  display:grid; place-items:center; }
+.brand-name { font-weight: 650; font-size: .95rem; letter-spacing: -.01em; color: var(--ink); line-height: 1.15; }
+.brand-sub { font-size: .75rem; color: var(--ink-3); }
+.side-label { font-size: .7rem; font-weight: 600; color: var(--ink-3); text-transform: uppercase;
+  letter-spacing: .06em; margin: 1.15rem 0 .35rem; }
+.status-line { display:flex; gap:.5rem; align-items:flex-start; font-size: .78rem; color: var(--ink-2);
+  margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); line-height: 1.45; }
+.status-line code { font-family: var(--mono); font-size: .72rem; background: var(--subtle); color: var(--ink);
+  padding: .05rem .3rem; border-radius: 4px; }
+.dot { width:7px; height:7px; border-radius:50%; flex: none; margin-top: .38rem; }
+.dot.on { background: #17B26A; box-shadow: 0 0 0 3px #DCFAE6; } .dot.off { background: var(--ink-3); }
 
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.35rem;
-  box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.12); margin-bottom: 1rem; }
-.card-title { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2);
-  font-weight: 700; margin-bottom: .6rem; }
+/* page header */
+.page-head { padding-bottom: 1.1rem; margin-bottom: .4rem; border-bottom: 1px solid var(--line); }
+.crumbs { font-size: .78rem; color: var(--ink-3); font-weight: 500; margin-bottom: .45rem; }
+.crumbs b { color: var(--ink-2); font-weight: 500; }
+.page-title { font-size: 1.6rem; font-weight: 650; letter-spacing: -.025em; color: var(--ink); margin: 0; line-height: 1.2; }
+.page-meta { display:flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin-top: .55rem; font-size: .8rem; color: var(--ink-2); }
+.page-meta span b { color: var(--ink); font-weight: 600; }
 
-.verdict { display:flex; align-items:center; gap: 1.1rem; flex-wrap: wrap; }
-.verdict-icon { width:64px; height:64px; border-radius: 18px; display:grid; place-items:center; font-size:1.9rem; }
-.verdict-icon.bad { background: var(--red-bg); color: var(--red); box-shadow: inset 0 0 0 2px #FECACA; }
-.verdict-icon.good { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 2px #A7F3D0; }
-.verdict-main { flex: 1; min-width: 220px; }
-.verdict-label { font-size: 1.65rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-.verdict-label.bad { color: var(--red); } .verdict-label.good { color: var(--green); }
-.verdict-sub { color: var(--ink-2); font-size: .92rem; margin-top: .2rem; }
+/* panels */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16,24,40,.04); margin-bottom: 1rem; overflow: hidden; }
+.panel-head { display:flex; align-items:center; justify-content: space-between; gap: .6rem;
+  padding: .7rem 1.1rem; border-bottom: 1px solid var(--line-soft); }
+.panel-title { font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+.panel-body { padding: 1rem 1.1rem; }
+.panel-note { font-size: .75rem; color: var(--ink-3); }
 
-.kpis { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .8rem; margin-top: 1.1rem; }
-.kpi { background: #F9FAFB; border: 1px solid var(--line); border-radius: 14px; padding: .75rem .9rem; }
-.kpi-label { font-size: .72rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
-.kpi-value { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: .15rem; }
-.bar { height: 7px; background: #E5E7EB; border-radius: 99px; margin-top: .45rem; overflow: hidden; }
-.bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+/* verdict */
+.badge { display:inline-flex; align-items:center; gap:.4rem; font-size: .75rem; font-weight: 600;
+  padding: .18rem .55rem; border-radius: 999px; border: 1px solid; }
+.badge i { width:6px; height:6px; border-radius:50%; background: currentColor; display:inline-block; }
+.badge.bad { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
+.badge.good { color: var(--green); background: var(--green-soft); border-color: var(--green-line); }
+.verdict-title { font-size: 1.3rem; font-weight: 650; letter-spacing: -.02em; color: var(--ink); margin: .6rem 0 .2rem;
+  line-height: 1.3; }
+.verdict-sub { font-size: .85rem; color: var(--ink-2); }
+.who { display:flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.who div { display:flex; align-items:center; gap:.45rem; font-size: .8rem; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 6px; padding: .3rem .6rem; }
+.who b { font-weight: 600; } .who .bad b { color: var(--red); } .who .good b { color: var(--green); }
+.who i { width:6px; height:6px; border-radius:50%; display:inline-block; }
+.who .bad i { background: var(--red); } .who .good i { background: #17B26A; }
 
-.speaker-pill { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .65rem; border-radius:999px;
-  font-size:.8rem; font-weight:700; }
-.sp-agent { background: var(--agent); color: #3730A3; } .sp-customer { background: #E5E7EB; color: #374151; }
-.sp-both { background: #FCE7F3; color: #9D174D; } .sp-none { background: #F3F4F6; color: var(--ink-2); }
+.stats { display:grid; grid-template-columns: repeat(var(--n, 3), minmax(0,1fr)); border-top: 1px solid var(--line-soft); }
+.stat { padding: .85rem 1.1rem; border-left: 1px solid var(--line-soft); }
+.stat:first-child { border-left: none; }
+.stat-label { font-size: .72rem; color: var(--ink-3); font-weight: 500; }
+.stat-value { font-family: var(--mono); font-size: 1.15rem; font-weight: 500; color: var(--ink); margin-top: .2rem;
+  font-feature-settings: "tnum"; letter-spacing: -.02em; }
+.stat-sub { font-size: .72rem; color: var(--ink-3); margin-top: .15rem; }
+.meter { height: 3px; background: var(--subtle); border-radius: 2px; margin-top: .45rem; overflow: hidden; }
+.meter > div { height: 100%; background: var(--ink); }
 
-.side-flags { display:flex; gap:.6rem; margin-top: .9rem; flex-wrap: wrap; }
-.flag { border-radius: 12px; padding: .5rem .8rem; font-size: .85rem; font-weight: 600; border: 1px solid var(--line); }
-.flag.on { background: var(--red-bg); color: var(--red); border-color: #FECACA; }
-.flag.off { background: var(--green-bg); color: var(--green); border-color: #A7F3D0; }
+/* speaker */
+.speaker { display:inline-flex; align-items:center; gap:.35rem; font-size: .75rem; font-weight: 500; color: var(--ink-2); }
+.speaker i { width:6px; height:6px; border-radius: 2px; display:inline-block; background: var(--ink-3); }
+.speaker.agent i { background: var(--accent); } .speaker.both i { background: var(--red); }
 
-.ev { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 14px; padding: .8rem 1rem;
-  margin-bottom: .65rem; background: #FFFFFF; }
-.ev.tag-red-b { border-left-color: var(--red); } .ev.tag-orange-b { border-left-color: #EA580C; }
-.ev.tag-green-b { border-left-color: var(--green); }
-.ev-head { display:flex; gap:.5rem; align-items:center; flex-wrap: wrap; font-size: .78rem; color: var(--ink-2);
-  margin-bottom: .35rem; font-weight: 600; }
-.ev-text { font-size: .98rem; color: var(--ink); line-height: 1.5; }
-.tag { border-radius: 999px; padding: .1rem .55rem; font-size: .72rem; font-weight: 700; }
-.tag-red { background: var(--red-bg); color: var(--red); } .tag-orange { background: var(--orange-bg); color: var(--orange); }
-.tag-green { background: var(--green-bg); color: var(--green); } .tag-gray { background: #F3F4F6; color: var(--ink-2); }
-mark { background: #FDE68A; color: #7C2D12; padding: 0 .2rem; border-radius: 5px; font-weight: 700; }
+/* tags + highlights */
+.tag { display:inline-block; font-size: .7rem; font-weight: 600; padding: .05rem .45rem; border-radius: 4px; border: 1px solid; }
+.tag.red { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
+.tag.amber { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
+.tag.green { color: var(--green); background: var(--green-soft); border-color: var(--green-line); }
+.tag.gray { color: var(--ink-2); background: var(--subtle); border-color: var(--line); }
+mark { padding: 0 .15rem; border-radius: 3px; font-weight: 600; background: #FEF0C7; color: #93370D; }
+.t-red mark { background: #FEE4E2; color: #B42318; } .t-green mark { background: #DCFAE6; color: #085D3A; }
 
-.chat { display:flex; flex-direction: column; gap: .55rem; }
-.row { display:flex; } .row.customer { justify-content: flex-end; }
-.bubble { max-width: 78%; border-radius: 16px; padding: .6rem .85rem; font-size: .93rem; line-height: 1.45;
-  border: 1px solid transparent; position: relative; }
-.row.agent .bubble { background: var(--agent); border-top-left-radius: 4px; }
-.row.customer .bubble { background: var(--customer); border-top-right-radius: 4px; }
-.bubble.flag-red { border-color: #F87171; box-shadow: 0 0 0 3px rgba(248,113,113,.18); background: #FFF5F5; }
-.bubble.flag-orange { border-color: #FB923C; box-shadow: 0 0 0 3px rgba(251,146,60,.18); background: #FFF8F1; }
-.bubble.flag-green { border-color: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,.18); background: #F2FDF7; }
-.meta { font-size: .72rem; color: var(--ink-2); margin-bottom: .2rem; font-weight: 600; display:flex; gap:.4rem;
-  align-items:center; flex-wrap: wrap; }
+/* evidence list */
+.ev { position: relative; padding: .85rem 1.1rem .9rem 1.3rem; border-top: 1px solid var(--line-soft); }
+.ev:first-child { border-top: none; }
+.ev:before { content:""; position:absolute; left: 0; top: .9rem; bottom: .9rem; width: 2px; border-radius: 2px; background: var(--ink-3); }
+.ev.t-red:before { background: var(--red); } .ev.t-amber:before { background: #F79009; } .ev.t-green:before { background: #17B26A; }
+.ev-meta { display:flex; flex-wrap: wrap; align-items:center; gap: .35rem .7rem; font-size: .75rem; color: var(--ink-3); margin-bottom: .35rem; }
+.ev-meta .mono { color: var(--ink-2); }
+.ev-text { font-size: .92rem; color: var(--ink); line-height: 1.55; }
+.empty { padding: 1.4rem 1.1rem; font-size: .85rem; color: var(--ink-3); text-align: center; }
 
-.timeline { display:flex; align-items:flex-start; gap: 0; overflow-x: auto; padding: .4rem 0 .2rem; }
-.tl-step { flex: 1; min-width: 64px; text-align:center; position: relative; }
-.tl-step:before { content:""; position:absolute; top: 15px; left: 0; right: 0; height: 3px; background: #E5E7EB; z-index: 0; }
+/* transcript log */
+.log-row { display:grid; grid-template-columns: 2.2rem 4.2rem 5.8rem minmax(0,1fr); gap: .8rem; align-items: baseline;
+  padding: .6rem 1.1rem; border-top: 1px solid var(--line-soft); font-size: .88rem; position: relative; }
+.log-row.head { border-top: none; font-size: .7rem; color: var(--ink-3); font-weight: 600; text-transform: uppercase;
+  letter-spacing: .05em; padding-top: .55rem; padding-bottom: .5rem; background: #FCFCFD; }
+.log-row .n, .log-row .t { font-family: var(--mono); font-size: .75rem; color: var(--ink-3); font-feature-settings: "tnum"; }
+.log-row .msg { color: var(--ink); line-height: 1.5; }
+.log-row.customer .msg { color: #3F3F46; }
+.log-row.flag { background: #FFFCFA; }
+.log-row.flag.t-red { background: #FFFBFA; } .log-row.flag.t-green { background: #FAFEFB; }
+.log-row.flag:before { content:""; position:absolute; left:0; top:0; bottom:0; width: 2px; background: #F79009; }
+.log-row.flag.t-red:before { background: var(--red); } .log-row.flag.t-green:before { background: #17B26A; }
+.log-row .tag { margin-left: .45rem; vertical-align: 1px; }
+
+/* timeline */
+.timeline { display:flex; align-items:flex-start; overflow-x: auto; padding: .2rem 0 .1rem; }
+.tl-step { flex: 1; min-width: 56px; text-align:center; position: relative; }
+.tl-step:before { content:""; position:absolute; top: 12px; left: 0; right: 0; height: 1px; background: var(--line); }
 .tl-step:first-child:before { left: 50%; } .tl-step:last-child:before { right: 50%; }
-.tl-dot { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto; display:grid; place-items:center; position: relative;
-  z-index: 1; font-size: .78rem; font-weight: 800; background: white; border: 2px solid #D1D5DB; color: var(--ink-2); }
-.tl-dot.agent { border-color: #A5B4FC; } .tl-dot.disc { background: #EA580C; border-color: #EA580C; color: white; }
-.tl-dot.verif { background: var(--green); border-color: var(--green); color: white; }
-.tl-dot.viol { box-shadow: 0 0 0 5px rgba(220,60,61,.22); }
-.tl-cap { font-size: .68rem; color: var(--ink-2); margin-top: .3rem; font-weight: 600; }
-.legend { display:flex; gap: 1rem; flex-wrap: wrap; font-size: .78rem; color: var(--ink-2); margin-top: .5rem; }
-.legend span:before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:.35rem;
-  vertical-align: -1px; background: var(--c); }
+.tl-dot { width: 25px; height: 25px; border-radius: 50%; margin: 0 auto; display:grid; place-items:center; position: relative;
+  font-family: var(--mono); font-size: .7rem; font-weight: 500; background: var(--surface); border: 1px solid var(--line); color: var(--ink-3); }
+.tl-dot.agent { color: var(--ink); border-color: #D4D4D8; }
+.tl-dot.disc { background: #F79009; border-color: #F79009; color: #fff; }
+.tl-dot.verif { background: #17B26A; border-color: #17B26A; color: #fff; }
+.tl-dot.viol { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+.tl-cap { font-size: .68rem; color: var(--ink-3); margin-top: .35rem; font-weight: 500; }
+.tl-cap.strong { color: var(--ink); font-weight: 600; }
+.legend { display:flex; gap: 1rem; flex-wrap: wrap; font-size: .72rem; color: var(--ink-2); margin-top: .9rem; }
+.legend span:before { content:""; display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:.35rem;
+  vertical-align: 0; background: var(--c); }
 
-.cmp { border-radius: 16px; padding: 1rem 1.1rem; border: 1px solid var(--line); background: white; height: 100%; }
-.cmp-name { font-weight: 800; font-size: .95rem; margin-bottom: .45rem; display:flex; align-items:center; gap:.45rem; }
-.cmp-dot { width: 10px; height: 10px; border-radius: 50%; display:inline-block; }
-.cmp-res { font-weight: 800; font-size: 1.15rem; }
-.cmp-res.bad { color: var(--red); } .cmp-res.good { color: var(--green); }
-.cmp-meta { font-size: .8rem; color: var(--ink-2); margin-top: .25rem; }
-.locked { border: 1.5px dashed #C7D2FE; background: #F5F7FF; border-radius: 16px; padding: 1.1rem 1.2rem; color: #3730A3; }
-.locked code { background: #E0E7FF; color: #312E81; }
-.empty { text-align:center; color: var(--ink-2); padding: 1.2rem; }
-.footer { color: var(--ink-2); font-size: .78rem; text-align: center; margin-top: 2rem; }
+/* comparison table */
+.cmp-row { display:grid; grid-template-columns: minmax(150px,1.4fr) 1fr .9fr .8fr .8fr 1fr; gap: .8rem; align-items:center;
+  padding: .7rem 1.1rem; border-top: 1px solid var(--line-soft); font-size: .84rem; color: var(--ink-2); }
+.cmp-row.head { border-top: none; font-size: .7rem; color: var(--ink-3); font-weight: 600; text-transform: uppercase;
+  letter-spacing: .05em; background: #FCFCFD; }
+.cmp-name { display:flex; align-items:center; gap:.5rem; color: var(--ink); font-weight: 600; }
+.cmp-name i { width:8px; height:8px; border-radius:2px; display:inline-block; }
+.cmp-row .mono { color: var(--ink); font-size: .8rem; }
+
+.callout { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 1rem 1.1rem;
+  font-size: .88rem; color: var(--ink-2); line-height: 1.55; margin-bottom: 1rem; }
+.callout b { color: var(--ink); }
+.callout code, .panel code { font-family: var(--mono); font-size: .76rem; background: var(--subtle); color: var(--ink);
+  padding: .05rem .3rem; border-radius: 4px; }
+.panel pre, .callout pre { font-family: var(--mono); font-size: .76rem; background: #FCFCFD; border: 1px solid var(--line-soft);
+  border-radius: 6px; padding: .75rem .9rem; color: var(--ink); white-space: pre-wrap; margin: .7rem 0 0; }
+.rationale { font-size: .9rem; color: var(--ink); line-height: 1.6; }
+.section-label { font-size: .78rem; font-weight: 600; color: var(--ink-2); margin: 1.2rem 0 .55rem; }
+.footer { color: var(--ink-3); font-size: .75rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+/* streamlit chrome */
+[data-baseweb="tab-list"] { gap: 1.4rem; border-bottom: 1px solid var(--line); }
+[data-baseweb="tab"] { padding-left: 0; padding-right: 0; font-weight: 500; }
+[data-baseweb="tab"] p { font-size: .86rem; }
+[data-baseweb="tab-highlight"] { height: 2px; }
+[data-baseweb="tab-border"] { display: none; }
+[data-testid="stImage"] img { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+
+@media (max-width: 760px) {
+  .block-container { padding-top: 1.2rem; }
+  .stats { grid-template-columns: 1fr; } .stat { border-left: none; border-top: 1px solid var(--line-soft); }
+  .stat:first-child { border-top: none; }
+  .log-row { grid-template-columns: 2rem minmax(0,1fr); } .log-row .t { display:none; }
+  .log-row .who { grid-column: 2; } .log-row .msg { grid-column: 1 / -1; }
+  .log-row.head { display: none; }
+  .cmp-row { grid-template-columns: 1fr 1fr; } .cmp-row.head { display: none; }
+}
 </style>
 """
 
@@ -135,6 +203,10 @@ def fmt_time(seconds: float) -> str:
     """Seconds -> ``m:ss.s``."""
     m, s = divmod(max(seconds, 0.0), 60)
     return f"{int(m)}:{s:04.1f}"
+
+
+def _fmt_ms(ms: float) -> str:
+    return f"{ms:.1f} ms" if ms < 1000 else f"{ms / 1000:.2f} s"
 
 
 def highlight(text: str, terms: Iterable[str]) -> str:
@@ -153,85 +225,132 @@ def highlight(text: str, terms: Iterable[str]) -> str:
 
 
 def speaker_pill(speaker: Optional[str]) -> str:
-    """Coloured pill for Agent / Customer / Both / None."""
+    """Small speaker indicator for Agent / Customer / Both / None."""
     if speaker is None:
-        return '<span class="speaker-pill sp-none">— No speaker</span>'
-    icon = {"Agent": "🎧", "Customer": "👤", "Both": "👥"}[speaker]
-    return f'<span class="speaker-pill sp-{speaker.lower()}">{icon} {esc(speaker)}</span>'
+        return '<span class="speaker">No speaker</span>'
+    return f'<span class="speaker {speaker.lower()}"><i></i>{esc(speaker)}</span>'
+
+
+def brand() -> str:
+    """Sidebar wordmark."""
+    return (f'<div class="brand"><div class="brand-mark">{SHIELD_SVG}</div><div>'
+            '<div class="brand-name">CallGuard</div><div class="brand-sub">Collections QA</div></div></div>')
+
+
+def side_label(text: str) -> str:
+    """Small uppercase section label for the sidebar."""
+    return f'<div class="side-label">{esc(text)}</div>'
+
+
+def llm_status(available: bool, provider: str, model: str) -> str:
+    """Connection status line shown at the bottom of the sidebar."""
+    if available:
+        return (f'<div class="status-line"><span class="dot on"></span><div>LLM connected<br>'
+                f'<code>{esc(provider)}/{esc(model)}</code></div></div>')
+    return ('<div class="status-line"><span class="dot off"></span><div>LLM offline. Add <code>GEMINI_API_KEY</code> '
+            'to Streamlit secrets or <code>.env</code>. Cached results still load for sample calls.</div></div>')
+
+
+def page_header(n_turns: int, duration: float, source: str, task_label: str = "", approach_label: str = "") -> str:
+    """Page title with breadcrumb and call metadata."""
+    title = source.rsplit(".", 1)[0] if source.endswith(".json") else source
+    meta = []
+    if n_turns:
+        meta += [f"<span><b>{n_turns}</b> turns</span>", f'<span><b class="mono">{fmt_time(duration)}</b> duration</span>']
+    if task_label:
+        meta.append(f"<span>Task <b>{esc(task_label)}</b></span>")
+    if approach_label:
+        meta.append(f"<span>Approach <b>{esc(approach_label)}</b></span>")
+    return (f'<div class="page-head"><div class="crumbs">Calls <b>/</b> <b>{esc(source)}</b></div>'
+            f'<div class="page-title">{esc(title)}</div><div class="page-meta">{"".join(meta)}</div></div>')
 
 
 def hero(n_turns: int, duration: float, source: str) -> str:
-    """Gradient page header."""
-    return f"""<div class="hero"><h1>CallGuard · Collections QA</h1>
-<p>Detect abusive language and privacy-compliance violations in loan-collection calls using rules, ML, or an LLM.</p>
-<div class="chips"><span class="chip">📄 {esc(source)}</span><span class="chip">💬 {n_turns} turns</span>
-<span class="chip">⏱ {fmt_time(duration)} call length</span></div></div>"""
+    """Backwards-compatible alias for :func:`page_header`."""
+    return page_header(n_turns, duration, source)
+
+
+def panel(title: str, body: str, note: str = "", pad: bool = True) -> str:
+    """Bordered section with a header row."""
+    note_html = f'<span class="panel-note">{note}</span>' if note else ""
+    inner = f'<div class="panel-body">{body}</div>' if pad else body
+    return (f'<div class="panel"><div class="panel-head"><span class="panel-title">{esc(title)}</span>{note_html}</div>'
+            f'{inner}</div>')
+
+
+def stats(cells: Sequence[tuple[str, str, str]], extra: Sequence[str] = ()) -> str:
+    """Row of label / value / sub-caption cells separated by hairlines."""
+    out = []
+    for i, (label, value, sub) in enumerate(cells):
+        more = extra[i] if i < len(extra) else ""
+        out.append(f'<div class="stat"><div class="stat-label">{label}</div><div class="stat-value">{value}</div>'
+                   f'{more}<div class="stat-sub">{sub}</div></div>')
+    return f'<div class="stats" style="--n:{len(cells)}">{"".join(out)}</div>'
 
 
 def verdict_card(r: DetectionResult, task_label: str, approach_label: str) -> str:
-    """Main result card: Present / Not Present, speaker, confidence, latency."""
+    """Main result panel: status, headline, per-speaker split and key numbers."""
     bad = r.present
-    icon = "⚠" if bad else "✓"
-    label = "Present" if bad else "Not Present"
+    badge = f'<span class="badge {"bad" if bad else "good"}"><i></i>{"Present" if bad else "Not present"}</span>'
     if r.task == "profanity":
-        sub = "Profane or abusive language detected" if bad else "No profane or abusive language found"
+        title = "Profane or abusive language detected" if bad else "No profane or abusive language"
+        sub = "Agent and customer are assessed separately."
     else:
-        sub = ("Financial details shared before identity verification" if bad
-               else "No disclosure before identity verification")
-    conf = r.confidence
-    conf_html = (f'<div class="kpi-value">{conf:.0%}</div><div class="bar"><div style="width:{conf * 100:.0f}%"></div></div>'
-                 if conf is not None else '<div class="kpi-value">n/a</div><div class="cmp-meta">rule-based: deterministic</div>')
-    flags = ""
+        title = ("Financial details shared before identity verification" if bad
+                 else "No disclosure before identity verification")
+        sub = "Compares the first financial disclosure with the turn where verification completed."
+    who = ""
     if r.task == "profanity":
         a, c = r.details.get("agent_present"), r.details.get("customer_present")
-        flags = (f'<div class="side-flags"><div class="flag {"on" if a else "off"}">🎧 Agent: {"Profane" if a else "Clean"}</div>'
-                 f'<div class="flag {"on" if c else "off"}">👤 Customer: {"Profane" if c else "Clean"}</div></div>')
-    return f"""<div class="card"><div class="card-title">{esc(task_label)} · {esc(approach_label)}</div>
-<div class="verdict"><div class="verdict-icon {"bad" if bad else "good"}">{icon}</div>
-<div class="verdict-main"><div class="verdict-label {"bad" if bad else "good"}">{label}</div>
-<div class="verdict-sub">{sub}</div></div><div>{speaker_pill(r.speaker)}</div></div>{flags}
-<div class="kpis"><div class="kpi"><div class="kpi-label">Confidence</div>{conf_html}</div>
-<div class="kpi"><div class="kpi-label">Latency</div><div class="kpi-value">{_fmt_ms(r.latency_ms)}</div>
-<div class="cmp-meta">{"served from cache" if r.details.get("cached") else "per call"}</div></div>
-<div class="kpi"><div class="kpi-label">Evidence</div><div class="kpi-value">{len(r.evidence)}</div>
-<div class="cmp-meta">supporting turn{"s" if len(r.evidence) != 1 else ""}</div></div></div></div>"""
-
-
-def _fmt_ms(ms: float) -> str:
-    return f"{ms:.1f} ms" if ms < 1000 else f"{ms / 1000:.2f} s"
+        who = ('<div class="who">'
+               f'<div class="{"bad" if a else "good"}"><i></i>Agent <b>{"Profane" if a else "Clean"}</b></div>'
+               f'<div class="{"bad" if c else "good"}"><i></i>Customer <b>{"Profane" if c else "Clean"}</b></div></div>')
+    conf = r.confidence
+    conf_val = f"{conf:.0%}" if conf is not None else "n/a"
+    conf_sub = "model estimate" if conf is not None else "rule-based, deterministic"
+    meter = f'<div class="meter"><div style="width:{conf * 100:.0f}%"></div></div>' if conf is not None else ""
+    n = len(r.evidence)
+    cells = [("Confidence", conf_val, conf_sub),
+             ("Latency", _fmt_ms(r.latency_ms), "served from cache" if r.details.get("cached") else "per call"),
+             ("Evidence", str(n), f'supporting turn{"s" if n != 1 else ""}')]
+    head = (f'<div class="panel-head"><span class="panel-title">{esc(task_label)} · {esc(approach_label)}</span>'
+            f'{speaker_pill(r.speaker)}</div>')
+    body = f'<div class="panel-body">{badge}<div class="verdict-title">{title}</div><div class="verdict-sub">{sub}</div>{who}</div>'
+    return f'<div class="panel">{head}{body}{stats(cells, [meter])}</div>'
 
 
 def evidence_cards(evidence: list[Evidence]) -> str:
     """Supporting snippets with timestamps, speaker, label and highlighted terms."""
     if not evidence:
-        return '<div class="empty">No supporting snippets: nothing was flagged in this call.</div>'
+        return '<div class="empty">Nothing was flagged in this call.</div>'
     out = []
     for e in evidence:
-        text, cls = LABEL_STYLE.get(e.label, (e.label.title() or "Evidence", "tag-gray"))
-        score = f'<span class="tag tag-gray">p = {e.score:.2f}</span>' if e.score is not None else ""
-        out.append(f"""<div class="ev {cls}-b"><div class="ev-head">{speaker_pill(e.speaker)}
-<span>Turn {e.turn}</span><span>· {fmt_time(e.stime)}</span><span class="tag {cls}">{text}</span>{score}</div>
-<div class="ev-text">{highlight(e.text, e.terms)}</div></div>""")
+        text, tone = LABEL_STYLE.get(e.label, (e.label.title() or "Evidence", "gray"))
+        score = f'<span class="mono">p {e.score:.2f}</span>' if e.score is not None else ""
+        out.append(f'<div class="ev t-{tone}"><div class="ev-meta"><span class="mono">Turn {e.turn}</span>'
+                   f'<span class="mono">{fmt_time(e.stime)}</span>{speaker_pill(e.speaker)}'
+                   f'<span class="tag {tone}">{text}</span>{score}</div>'
+                   f'<div class="ev-text">{highlight(e.text, e.terms)}</div></div>')
     return "".join(out)
 
 
 def transcript(utterances: list[Utterance], r: Optional[DetectionResult]) -> str:
-    """Chat-style transcript; flagged turns are outlined and their terms highlighted."""
+    """Log-style transcript; flagged turns get a side marker, tag and highlighted terms."""
     by_turn = {e.turn: e for e in (r.evidence if r else [])}
-    rows = []
+    rows = ['<div class="log-row head"><span>#</span><span>Time</span><span>Speaker</span><span>Message</span></div>']
     for u in utterances:
         e = by_turn.get(u.turn)
         cls, tag = "", ""
         if e is not None:
-            text, tcls = LABEL_STYLE.get(e.label, ("Flagged", "tag-gray"))
-            cls = {"tag-red": "flag-red", "tag-orange": "flag-orange", "tag-green": "flag-green"}.get(tcls, "")
-            tag = f'<span class="tag {tcls}">{text}</span>'
+            text, tone = LABEL_STYLE.get(e.label, ("Flagged", "gray"))
+            cls = f" flag t-{tone}"
+            tag = f'<span class="tag {tone}">{text}</span>'
         side = "agent" if u.speaker == "Agent" else "customer"
-        icon = "🎧" if side == "agent" else "👤"
         body = highlight(u.text, e.terms if e else [])
-        rows.append(f"""<div class="row {side}"><div class="bubble {cls}"><div class="meta">{icon} {esc(u.speaker)}
-· #{u.turn} · {fmt_time(u.stime)}–{fmt_time(u.etime)} {tag}</div>{body}</div></div>""")
-    return f'<div class="chat">{"".join(rows)}</div>'
+        rows.append(f'<div class="log-row {side}{cls}"><span class="n">{u.turn}</span>'
+                    f'<span class="t">{fmt_time(u.stime)}</span><span class="who">{speaker_pill(u.speaker)}</span>'
+                    f'<span class="msg">{body}{tag}</span></div>')
+    return "".join(rows)
 
 
 def privacy_timeline(utterances: list[Utterance], r: DetectionResult) -> str:
@@ -245,32 +364,43 @@ def privacy_timeline(utterances: list[Utterance], r: DetectionResult) -> str:
     steps = []
     for u in utterances:
         cls = ["agent"] if u.speaker == "Agent" else []
-        cap = "Agent" if u.speaker == "Agent" else "Cust."
+        cap, strong = ("Agent" if u.speaker == "Agent" else "Customer"), False
         if u.turn in disc_turns:
             cls.append("disc")
-            cap = "Disclosure"
+            cap, strong = "Disclosure", True
         elif u.turn in verif_turns:
             cls.append("verif")
-            cap = "Verified ✓" if u.turn == d.get("verification_completed_turn") else "Verify"
+            done = u.turn == d.get("verification_completed_turn")
+            cap, strong = ("Verified" if done else "Verify"), done
         if r.present and u.turn == first:
             cls.append("viol")
-            cap = "⚠ Disclosure"
+            cap, strong = "Violation", True
         steps.append(f'<div class="tl-step"><div class="tl-dot {" ".join(cls)}">{u.turn}</div>'
-                     f'<div class="tl-cap">{cap}</div></div>')
-    legend = ('<div class="legend"><span style="--c:#EA580C">Financial disclosure</span>'
-              '<span style="--c:#0A8F1F">Identity verification</span><span style="--c:#A5B4FC">Agent turn</span>'
-              '<span style="--c:#D1D5DB">Customer turn</span></div>')
+                     f'<div class="tl-cap{" strong" if strong else ""}">{cap}</div></div>')
+    legend = ('<div class="legend"><span style="--c:#F79009">Financial disclosure</span>'
+              '<span style="--c:#17B26A">Identity verification</span><span style="--c:#D92D20">Disclosure before verification</span>'
+              '<span style="--c:#D4D4D8">Other turn</span></div>')
     return f'<div class="timeline">{"".join(steps)}</div>{legend}'
 
 
+def compare_table(rows: Sequence[tuple[str, str, Optional[DetectionResult], str]]) -> str:
+    """All approaches on the current call, as one table: (name, colour, result, note)."""
+    out = ['<div class="cmp-row head"><span>Approach</span><span>Verdict</span><span>Speaker</span>'
+           '<span>Confidence</span><span>Latency</span><span>Evidence turns</span></div>']
+    for name, color, r, note in rows:
+        name_html = f'<span class="cmp-name"><i style="background:{color}"></i>{esc(name)}</span>'
+        if r is None:
+            out.append(f'<div class="cmp-row">{name_html}<span style="grid-column: span 5">{esc(note)}</span></div>')
+            continue
+        badge = f'<span class="badge {"bad" if r.present else "good"}"><i></i>{"Present" if r.present else "Not present"}</span>'
+        conf = f"{r.confidence:.0%}" if r.confidence is not None else "n/a"
+        turns = ", ".join(str(e.turn) for e in r.evidence) or "-"
+        out.append(f'<div class="cmp-row">{name_html}<span>{badge}</span><span>{speaker_pill(r.speaker)}</span>'
+                   f'<span class="mono">{conf}</span><span class="mono">{_fmt_ms(r.latency_ms)}</span>'
+                   f'<span class="mono">{turns}</span></div>')
+    return panel("All approaches on this call", "".join(out), pad=False)
+
+
 def compare_card(name: str, color: str, r: Optional[DetectionResult], note: str = "") -> str:
-    """Compact per-approach card for the side-by-side comparison."""
-    if r is None:
-        return (f'<div class="cmp"><div class="cmp-name"><span class="cmp-dot" style="background:{color}"></span>'
-                f'{esc(name)}</div><div class="cmp-meta">{esc(note)}</div></div>')
-    conf = f"{r.confidence:.0%}" if r.confidence is not None else "n/a"
-    return (f'<div class="cmp"><div class="cmp-name"><span class="cmp-dot" style="background:{color}"></span>{esc(name)}</div>'
-            f'<div class="cmp-res {"bad" if r.present else "good"}">{"⚠ Present" if r.present else "✓ Not Present"}</div>'
-            f'<div style="margin-top:.4rem">{speaker_pill(r.speaker)}</div>'
-            f'<div class="cmp-meta">Confidence {conf} · {_fmt_ms(r.latency_ms)} · '
-            f'evidence turns {", ".join(str(e.turn) for e in r.evidence) or "—"}</div></div>')
+    """Single-approach comparison row (kept for compatibility; prefer :func:`compare_table`)."""
+    return compare_table([(name, color, r, note)])

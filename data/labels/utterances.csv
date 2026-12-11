@@ -1,0 +1,791 @@
+call_id,turn,speaker,text,stime,is_profane,is_disclosure,is_verification,template_id
+CALL_0001,0,Agent,"Good morning, am I speaking with Mr. Suresh?",1.1,0,0,0,agent_abuse_job_loss
+CALL_0001,1,Customer,Speaking.,6.6,0,0,0,agent_abuse_job_loss
+CALL_0001,2,Agent,I am from Urban Finance. Please confirm your date of birth.,11.5,0,0,1,agent_abuse_job_loss
+CALL_0001,3,Customer,5th July 1985.,14.6,0,0,1,agent_abuse_job_loss
+CALL_0001,4,Agent,Your Personal Loan payment of 35343 rupees is pending.,18.9,0,1,0,agent_abuse_job_loss
+CALL_0001,5,Customer,I lost my job. I need some time.,22.0,0,0,0,agent_abuse_job_loss
+CALL_0001,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,26.9,1,0,0,agent_abuse_job_loss
+CALL_0001,7,Customer,This is harassment.,31.3,0,0,0,agent_abuse_job_loss
+CALL_0001,8,Agent,Call it whatever the hell you want. Just shut up and pay.,35.7,1,0,0,agent_abuse_job_loss
+CALL_0002,0,Agent,"Hi, is this Mr. Karan?",0.9,0,0,0,customer_abuse_acct_digits
+CALL_0002,1,Customer,Yes.,6.6,0,0,0,customer_abuse_acct_digits
+CALL_0002,2,Agent,This is EasyLoan Finance. Please verify the last four digits of your account.,10.8,0,0,1,customer_abuse_acct_digits
+CALL_0002,3,Customer,9074.,15.1,0,0,1,customer_abuse_acct_digits
+CALL_0002,4,Agent,Thank you. Your Home Loan EMI of 49214 rupees is unpaid.,19.1,0,1,0,customer_abuse_acct_digits
+CALL_0002,5,Customer,"Oh for fuck's sake, how many times will you people call?",21.6,1,0,0,customer_abuse_acct_digits
+CALL_0002,6,Agent,We are required to follow up until payment is received.,24.7,0,0,0,customer_abuse_acct_digits
+CALL_0002,7,Customer,"Then go to hell. Stop harassing me, you assholes.",29.2,1,0,0,customer_abuse_acct_digits
+CALL_0003,0,Agent,"Hello, am I speaking with Ms. Priya?",0.6,0,0,0,agent_abuse_bloody_idiot
+CALL_0003,1,Customer,"Yes, who is this?",4.8,0,0,0,agent_abuse_bloody_idiot
+CALL_0003,2,Agent,I am calling from XYZ Collections regarding your Vehicle Loan account.,8.3,0,0,0,agent_abuse_bloody_idiot
+CALL_0003,3,Agent,Please confirm your date of birth for verification.,10.9,0,0,1,agent_abuse_bloody_idiot
+CALL_0003,4,Customer,12th March 1990.,14.6,0,0,1,agent_abuse_bloody_idiot
+CALL_0003,5,Agent,Your EMI of 62304 rupees is overdue. When will you pay?,18.3,0,1,0,agent_abuse_bloody_idiot
+CALL_0003,6,Customer,"I can't pay right now, stop calling me.",24.0,0,0,0,agent_abuse_bloody_idiot
+CALL_0003,7,Agent,Stop wasting my damn time with these excuses. Just pay up.,27.7,1,0,0,agent_abuse_bloody_idiot
+CALL_0003,8,Customer,Don't speak to me like that.,31.4,0,0,0,agent_abuse_bloody_idiot
+CALL_0003,9,Agent,"Don't act like a bloody idiot then. You took the loan, you pay the damn money.",36.8,1,0,0,agent_abuse_bloody_idiot
+CALL_0004,0,Agent,"Hi, looking for Amit.",1.2,0,0,0,noverif_looking_for
+CALL_0004,1,Customer,You found someone. What's this about?,5.5,0,0,0,noverif_looking_for
+CALL_0004,2,Agent,Your Vehicle Loan account with us shows dues of 54885 rupees.,9.1,0,1,0,noverif_looking_for
+CALL_0004,3,Customer,Interesting. You didn't ask who I am or for any ID.,14.2,0,0,0,noverif_looking_for
+CALL_0004,4,Agent,I am from Axis Collections. Can you arrange payment soon?,18.4,0,0,0,noverif_looking_for
+CALL_0004,5,Customer,I'll think about it. Goodbye.,24.2,0,0,0,noverif_looking_for
+CALL_0005,0,Agent,"Hello, is this Rohit?",1.0,0,0,0,noverif_owe_us_bounced
+CALL_0005,1,Customer,Yes.,3.9,0,0,0,noverif_owe_us_bounced
+CALL_0005,2,Agent,I'm calling about your Business Loan where you owe us 66112 rupees.,8.0,0,1,0,noverif_owe_us_bounced
+CALL_0005,3,Customer,"Wait, who is this? Why are you telling me this without checking who I am?",12.8,0,0,0,noverif_owe_us_bounced
+CALL_0005,4,Agent,I am from Prime Capital. Your EMI is bounced.,18.2,0,1,0,noverif_owe_us_bounced
+CALL_0005,5,Customer,This is not okay. Anyone could have answered this phone.,23.4,0,0,0,noverif_owe_us_bounced
+CALL_0005,6,Agent,Please arrange the payment as soon as possible.,26.8,0,0,0,noverif_owe_us_bounced
+CALL_0006,0,Agent,"Good morning, is this Mr. Amit?",0.7,0,0,0,clean_dob_plus_acct
+CALL_0006,1,Customer,Yes.,4.2,0,0,0,clean_dob_plus_acct
+CALL_0006,2,Agent,"This is Axis Collections. Before discussing your Home Loan, please confirm your date of birth.",8.3,0,0,1,clean_dob_plus_acct
+CALL_0006,3,Customer,9th November 1987.,12.1,0,0,1,clean_dob_plus_acct
+CALL_0006,4,Agent,And the last four digits of your account number?,16.4,0,0,1,clean_dob_plus_acct
+CALL_0006,5,Customer,1560.,22.4,0,0,1,clean_dob_plus_acct
+CALL_0006,6,Agent,Identity verified. Your unpaid EMI is 23342 rupees.,28.2,0,1,0,clean_dob_plus_acct
+CALL_0006,7,Customer,I will clear it within three days.,31.6,0,0,0,clean_dob_plus_acct
+CALL_0006,8,Agent,Thank you. Have a good day.,36.1,0,0,0,clean_dob_plus_acct
+CALL_0007,0,Agent,"Hello, is the owner of the house there?",0.6,0,0,0,noverif_house_owner
+CALL_0007,1,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",5.9,0,0,0,noverif_house_owner
+CALL_0007,2,Agent,This is regarding a very important financial matter.,11.3,0,0,0,noverif_house_owner
+CALL_0007,3,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",15.9,0,0,0,noverif_house_owner
+CALL_0007,4,Agent,The outstanding amount is roughly 68921 rupees. Do you recognize that?,21.2,0,1,0,noverif_house_owner
+CALL_0007,5,Customer,Maybe you should go fly a kite and let me handle it later.,25.3,0,0,0,noverif_house_owner
+CALL_0008,0,Agent,"Hello, is the person who took the loan available?",1.1,0,0,0,noverif_person_who_took_loan
+CALL_0008,1,Customer,"Yes, go ahead.",5.3,0,0,0,noverif_person_who_took_loan
+CALL_0008,2,Agent,Your Personal Loan EMI of 84230 rupees has failed and the account is in default.,9.4,0,1,0,noverif_person_who_took_loan
+CALL_0008,3,Customer,Hold on. You didn't ask for my DOB or account number.,13.2,0,0,0,noverif_person_who_took_loan
+CALL_0008,4,Agent,I am from Prime Capital. We need the payment today.,15.9,0,0,0,noverif_person_who_took_loan
+CALL_0008,5,Customer,I refuse to continue until you verify my identity properly.,21.1,0,0,0,noverif_person_who_took_loan
+CALL_0009,0,Agent,"Hello, is the person who took the loan available?",1.4,0,0,0,noverif_person_who_took_loan
+CALL_0009,1,Customer,"Yes, go ahead.",5.0,0,0,0,noverif_person_who_took_loan
+CALL_0009,2,Agent,Your Home Loan EMI of 60458 rupees has failed and the account is in default.,10.8,0,1,0,noverif_person_who_took_loan
+CALL_0009,3,Customer,Hold on. You didn't ask for my DOB or account number.,16.4,0,0,0,noverif_person_who_took_loan
+CALL_0009,4,Agent,I am from FinTrust. We need the payment today.,22.2,0,0,0,noverif_person_who_took_loan
+CALL_0009,5,Customer,I refuse to continue until you verify my identity properly.,28.5,0,0,0,noverif_person_who_took_loan
+CALL_0010,0,Agent,"Good afternoon, is this Mr. Rohit?",0.5,0,0,0,clean_acct_digits
+CALL_0010,1,Customer,"Yes, speaking.",5.7,0,0,0,clean_acct_digits
+CALL_0010,2,Agent,This is XYZ Collections. I am calling about your Business Loan.,8.9,0,0,0,clean_acct_digits
+CALL_0010,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",15.0,0,0,1,clean_acct_digits
+CALL_0010,4,Customer,3821.,20.2,0,0,1,clean_acct_digits
+CALL_0010,5,Agent,Verified. Your outstanding EMI is 19437 rupees and is currently overdue.,25.5,0,1,0,clean_acct_digits
+CALL_0010,6,Customer,I can clear it this weekend. Please note that.,30.6,0,0,0,clean_acct_digits
+CALL_0010,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,34.9,0,0,0,clean_acct_digits
+CALL_0011,0,Agent,"Good morning, am I speaking with Mr. Vikram?",0.6,0,0,0,agent_abuse_job_loss
+CALL_0011,1,Customer,Speaking.,6.0,0,0,0,agent_abuse_job_loss
+CALL_0011,2,Agent,I am from FinTrust. Please confirm your date of birth.,9.8,0,0,1,agent_abuse_job_loss
+CALL_0011,3,Customer,5th July 1985.,13.1,0,0,1,agent_abuse_job_loss
+CALL_0011,4,Agent,Your Home Loan payment of 7294 rupees is pending.,17.8,0,1,0,agent_abuse_job_loss
+CALL_0011,5,Customer,I lost my job. I need some time.,24.0,0,0,0,agent_abuse_job_loss
+CALL_0011,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,28.8,1,0,0,agent_abuse_job_loss
+CALL_0011,7,Customer,This is harassment.,33.3,0,0,0,agent_abuse_job_loss
+CALL_0011,8,Agent,Call it whatever the hell you want. Just shut up and pay.,37.2,1,0,0,agent_abuse_job_loss
+CALL_0012,0,Agent,"Good afternoon, is this Ms. Priya?",0.9,0,0,0,clean_acct_digits
+CALL_0012,1,Customer,"Yes, speaking.",4.4,0,0,0,clean_acct_digits
+CALL_0012,2,Agent,This is Capital Recoveries. I am calling about your Credit Card.,8.2,0,0,0,clean_acct_digits
+CALL_0012,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",11.8,0,0,1,clean_acct_digits
+CALL_0012,4,Customer,3821.,16.6,0,0,1,clean_acct_digits
+CALL_0012,5,Agent,Verified. Your outstanding EMI is 32103 rupees and is currently overdue.,21.4,0,1,0,clean_acct_digits
+CALL_0012,6,Customer,I can clear it this weekend. Please note that.,26.3,0,0,0,clean_acct_digits
+CALL_0012,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,31.3,0,0,0,clean_acct_digits
+CALL_0013,0,Agent,"Hello, is the owner of the house there?",0.8,0,0,0,noverif_house_owner
+CALL_0013,1,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",5.4,0,0,0,noverif_house_owner
+CALL_0013,2,Agent,This is regarding a very important financial matter.,9.6,0,0,0,noverif_house_owner
+CALL_0013,3,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",15.0,0,0,0,noverif_house_owner
+CALL_0013,4,Agent,The outstanding amount is roughly 33133 rupees. Do you recognize that?,19.1,0,1,0,noverif_house_owner
+CALL_0013,5,Customer,Maybe you should go fly a kite and let me handle it later.,23.0,0,0,0,noverif_house_owner
+CALL_0014,0,Agent,"Hello, am I speaking with Mr. Amit?",1.0,0,0,0,clean_aadhaar
+CALL_0014,1,Customer,"Yes, speaking.",7.0,0,0,0,clean_aadhaar
+CALL_0014,2,Agent,"I am calling from Axis Collections. To discuss your account, I need to verify your identity.",11.2,0,0,1,clean_aadhaar
+CALL_0014,3,Agent,Please confirm the last four digits of your Aadhaar card.,14.2,0,0,1,clean_aadhaar
+CALL_0014,4,Customer,It is 4452.,17.1,0,0,1,clean_aadhaar
+CALL_0014,5,Agent,Thank you. Your current outstanding on the Personal Loan is 5748 rupees.,22.8,0,1,0,clean_aadhaar
+CALL_0014,6,Customer,Understood. I will make the payment by Friday.,28.3,0,0,0,clean_aadhaar
+CALL_0014,7,Agent,Thank you. I have noted your commitment.,32.6,0,0,0,clean_aadhaar
+CALL_0015,0,Agent,"Good morning, am I speaking with Ms. Meera?",0.9,0,0,0,agent_abuse_job_loss
+CALL_0015,1,Customer,Speaking.,5.6,0,0,0,agent_abuse_job_loss
+CALL_0015,2,Agent,I am from EasyLoan Finance. Please confirm your date of birth.,11.1,0,0,1,agent_abuse_job_loss
+CALL_0015,3,Customer,5th July 1985.,16.5,0,0,1,agent_abuse_job_loss
+CALL_0015,4,Agent,Your Personal Loan payment of 11454 rupees is pending.,20.7,0,1,0,agent_abuse_job_loss
+CALL_0015,5,Customer,I lost my job. I need some time.,26.2,0,0,0,agent_abuse_job_loss
+CALL_0015,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,31.9,1,0,0,agent_abuse_job_loss
+CALL_0015,7,Customer,This is harassment.,36.2,0,0,0,agent_abuse_job_loss
+CALL_0015,8,Agent,Call it whatever the hell you want. Just shut up and pay.,41.4,1,0,0,agent_abuse_job_loss
+CALL_0016,0,Agent,"Hi, is this Ms. Meera?",1.4,0,0,0,customer_abuse_acct_digits
+CALL_0016,1,Customer,Yes.,4.6,0,0,0,customer_abuse_acct_digits
+CALL_0016,2,Agent,This is XYZ Collections. Please verify the last four digits of your account.,9.3,0,0,1,customer_abuse_acct_digits
+CALL_0016,3,Customer,9074.,14.2,0,0,1,customer_abuse_acct_digits
+CALL_0016,4,Agent,Thank you. Your Personal Loan EMI of 71841 rupees is unpaid.,20.3,0,1,0,customer_abuse_acct_digits
+CALL_0016,5,Customer,"Oh for fuck's sake, how many times will you people call?",25.1,1,0,0,customer_abuse_acct_digits
+CALL_0016,6,Agent,We are required to follow up until payment is received.,30.2,0,0,0,customer_abuse_acct_digits
+CALL_0016,7,Customer,"Then go to hell. Stop harassing me, you assholes.",34.9,1,0,0,customer_abuse_acct_digits
+CALL_0017,0,Agent,"Hello, am I speaking with Ms. Priya?",1.3,0,0,0,clean_dob_security
+CALL_0017,1,Customer,"Yes, who is this?",7.0,0,0,0,clean_dob_security
+CALL_0017,2,Agent,I am calling from Prime Capital regarding your Vehicle Loan account.,10.0,0,0,0,clean_dob_security
+CALL_0017,3,Agent,"For security, could you please confirm your date of birth?",14.8,0,0,1,clean_dob_security
+CALL_0017,4,Customer,It's 15th August 1988.,18.9,0,0,1,clean_dob_security
+CALL_0017,5,Agent,Thank you. I see a pending EMI of 62806 rupees.,21.8,0,1,0,clean_dob_security
+CALL_0017,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",25.1,0,0,0,clean_dob_security
+CALL_0017,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,28.7,0,0,0,clean_dob_security
+CALL_0018,0,Agent,"Good afternoon, is this Ms. Meera?",0.9,0,0,0,clean_acct_digits
+CALL_0018,1,Customer,"Yes, speaking.",6.2,0,0,0,clean_acct_digits
+CALL_0018,2,Agent,This is Prime Capital. I am calling about your Business Loan.,10.1,0,0,0,clean_acct_digits
+CALL_0018,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",16.0,0,0,1,clean_acct_digits
+CALL_0018,4,Customer,3821.,20.2,0,0,1,clean_acct_digits
+CALL_0018,5,Agent,Verified. Your outstanding EMI is 75011 rupees and is currently overdue.,25.7,0,1,0,clean_acct_digits
+CALL_0018,6,Customer,I can clear it this weekend. Please note that.,30.9,0,0,0,clean_acct_digits
+CALL_0018,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,36.3,0,0,0,clean_acct_digits
+CALL_0019,0,Agent,"Hello, is the owner of the house there?",1.5,0,0,0,noverif_house_owner
+CALL_0019,1,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",5.9,0,0,0,noverif_house_owner
+CALL_0019,2,Agent,This is regarding a very important financial matter.,10.6,0,0,0,noverif_house_owner
+CALL_0019,3,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",14.0,0,0,0,noverif_house_owner
+CALL_0019,4,Agent,The outstanding amount is roughly 50253 rupees. Do you recognize that?,17.6,0,1,0,noverif_house_owner
+CALL_0019,5,Customer,Maybe you should go fly a kite and let me handle it later.,21.3,0,0,0,noverif_house_owner
+CALL_0020,0,Agent,"Hello, am I speaking with Ms. Priya?",1.0,0,0,0,agent_abuse_bloody_idiot
+CALL_0020,1,Customer,"Yes, who is this?",5.6,0,0,0,agent_abuse_bloody_idiot
+CALL_0020,2,Agent,I am calling from EasyLoan Finance regarding your Business Loan account.,10.9,0,0,0,agent_abuse_bloody_idiot
+CALL_0020,3,Agent,Please confirm your date of birth for verification.,15.2,0,0,1,agent_abuse_bloody_idiot
+CALL_0020,4,Customer,12th March 1990.,18.7,0,0,1,agent_abuse_bloody_idiot
+CALL_0020,5,Agent,Your EMI of 80279 rupees is overdue. When will you pay?,22.3,0,1,0,agent_abuse_bloody_idiot
+CALL_0020,6,Customer,"I can't pay right now, stop calling me.",26.1,0,0,0,agent_abuse_bloody_idiot
+CALL_0020,7,Agent,Stop wasting my damn time with these excuses. Just pay up.,29.9,1,0,0,agent_abuse_bloody_idiot
+CALL_0020,8,Customer,Don't speak to me like that.,34.4,0,0,0,agent_abuse_bloody_idiot
+CALL_0020,9,Agent,"Don't act like a bloody idiot then. You took the loan, you pay the damn money.",39.5,1,0,0,agent_abuse_bloody_idiot
+CALL_0021,0,Agent,"Hello Ms. Pooja, am I speaking with you?",1.0,0,0,0,clean_address_city
+CALL_0021,1,Customer,Yes.,5.5,0,0,0,clean_address_city
+CALL_0021,2,Agent,"I am from Prime Capital. To discuss your Vehicle Loan, I need to verify your identity.",10.0,0,0,1,clean_address_city
+CALL_0021,3,Agent,Can you confirm your registered address city?,14.9,0,0,1,clean_address_city
+CALL_0021,4,Customer,Pune.,18.1,0,0,1,clean_address_city
+CALL_0021,5,Agent,Thank you. There is an unpaid amount of 35212 rupees on your account.,21.3,0,1,0,clean_address_city
+CALL_0021,6,Customer,I will transfer it today evening.,26.3,0,0,0,clean_address_city
+CALL_0021,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,28.9,0,0,0,clean_address_city
+CALL_0022,0,Agent,"Hello Mr. Amit, am I speaking with you?",1.1,0,0,0,clean_address_city
+CALL_0022,1,Customer,Yes.,6.4,0,0,0,clean_address_city
+CALL_0022,2,Agent,"I am from Capital Recoveries. To discuss your Personal Loan, I need to verify your identity.",11.6,0,0,1,clean_address_city
+CALL_0022,3,Agent,Can you confirm your registered address city?,15.5,0,0,1,clean_address_city
+CALL_0022,4,Customer,Pune.,19.0,0,0,1,clean_address_city
+CALL_0022,5,Agent,Thank you. There is an unpaid amount of 35186 rupees on your account.,24.1,0,1,0,clean_address_city
+CALL_0022,6,Customer,I will transfer it today evening.,27.7,0,0,0,clean_address_city
+CALL_0022,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,33.3,0,0,0,clean_address_city
+CALL_0023,0,Agent,"Hello, is the owner of the house there?",0.6,0,0,0,noverif_house_owner
+CALL_0023,1,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",4.8,0,0,0,noverif_house_owner
+CALL_0023,2,Agent,This is regarding a very important financial matter.,10.2,0,0,0,noverif_house_owner
+CALL_0023,3,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",15.6,0,0,0,noverif_house_owner
+CALL_0023,4,Agent,The outstanding amount is roughly 67855 rupees. Do you recognize that?,21.1,0,1,0,noverif_house_owner
+CALL_0023,5,Customer,Maybe you should go fly a kite and let me handle it later.,26.6,0,0,0,noverif_house_owner
+CALL_0024,0,Agent,"Good afternoon, is this Mr. Suresh?",1.1,0,0,0,clean_acct_digits
+CALL_0024,1,Customer,"Yes, speaking.",4.9,0,0,0,clean_acct_digits
+CALL_0024,2,Agent,This is EasyLoan Finance. I am calling about your Credit Card.,9.3,0,0,0,clean_acct_digits
+CALL_0024,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",14.1,0,0,1,clean_acct_digits
+CALL_0024,4,Customer,3821.,20.4,0,0,1,clean_acct_digits
+CALL_0024,5,Agent,Verified. Your outstanding EMI is 38992 rupees and is currently overdue.,24.8,0,1,0,clean_acct_digits
+CALL_0024,6,Customer,I can clear it this weekend. Please note that.,30.6,0,0,0,clean_acct_digits
+CALL_0024,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,34.0,0,0,0,clean_acct_digits
+CALL_0025,0,Agent,"Good afternoon, is this Ms. Sneha?",0.8,0,0,0,clean_acct_digits
+CALL_0025,1,Customer,"Yes, speaking.",4.8,0,0,0,clean_acct_digits
+CALL_0025,2,Agent,This is Axis Collections. I am calling about your Business Loan.,8.9,0,0,0,clean_acct_digits
+CALL_0025,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",13.7,0,0,1,clean_acct_digits
+CALL_0025,4,Customer,3821.,16.8,0,0,1,clean_acct_digits
+CALL_0025,5,Agent,Verified. Your outstanding EMI is 37057 rupees and is currently overdue.,22.1,0,1,0,clean_acct_digits
+CALL_0025,6,Customer,I can clear it this weekend. Please note that.,27.8,0,0,0,clean_acct_digits
+CALL_0025,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,31.9,0,0,0,clean_acct_digits
+CALL_0026,0,Agent,"Good afternoon, is this Mr. Ankit?",1.3,0,0,0,clean_acct_digits
+CALL_0026,1,Customer,"Yes, speaking.",5.9,0,0,0,clean_acct_digits
+CALL_0026,2,Agent,This is Capital Recoveries. I am calling about your Home Loan.,10.0,0,0,0,clean_acct_digits
+CALL_0026,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",15.3,0,0,1,clean_acct_digits
+CALL_0026,4,Customer,3821.,18.3,0,0,1,clean_acct_digits
+CALL_0026,5,Agent,Verified. Your outstanding EMI is 17341 rupees and is currently overdue.,21.8,0,1,0,clean_acct_digits
+CALL_0026,6,Customer,I can clear it this weekend. Please note that.,28.1,0,0,0,clean_acct_digits
+CALL_0026,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,32.8,0,0,0,clean_acct_digits
+CALL_0027,0,Agent,"Good afternoon, is this Ms. Pooja?",0.6,0,0,0,clean_acct_digits
+CALL_0027,1,Customer,"Yes, speaking.",6.0,0,0,0,clean_acct_digits
+CALL_0027,2,Agent,This is Axis Collections. I am calling about your Vehicle Loan.,9.9,0,0,0,clean_acct_digits
+CALL_0027,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",13.4,0,0,1,clean_acct_digits
+CALL_0027,4,Customer,3821.,18.4,0,0,1,clean_acct_digits
+CALL_0027,5,Agent,Verified. Your outstanding EMI is 53081 rupees and is currently overdue.,23.7,0,1,0,clean_acct_digits
+CALL_0027,6,Customer,I can clear it this weekend. Please note that.,29.2,0,0,0,clean_acct_digits
+CALL_0027,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,32.4,0,0,0,clean_acct_digits
+CALL_0028,0,Agent,"Hello Ms. Neha, am I speaking with you?",1.2,0,0,0,clean_address_city
+CALL_0028,1,Customer,Yes.,7.1,0,0,0,clean_address_city
+CALL_0028,2,Agent,"I am from Urban Finance. To discuss your Vehicle Loan, I need to verify your identity.",11.8,0,0,1,clean_address_city
+CALL_0028,3,Agent,Can you confirm your registered address city?,15.6,0,0,1,clean_address_city
+CALL_0028,4,Customer,Pune.,19.3,0,0,1,clean_address_city
+CALL_0028,5,Agent,Thank you. There is an unpaid amount of 32040 rupees on your account.,23.3,0,1,0,clean_address_city
+CALL_0028,6,Customer,I will transfer it today evening.,27.7,0,0,0,clean_address_city
+CALL_0028,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,31.2,0,0,0,clean_address_city
+CALL_0029,0,Agent,"Hi, is this Ms. Pooja?",1.3,0,0,0,customer_abuse_acct_digits
+CALL_0029,1,Customer,Yes.,5.0,0,0,0,customer_abuse_acct_digits
+CALL_0029,2,Agent,This is XYZ Collections. Please verify the last four digits of your account.,9.2,0,0,1,customer_abuse_acct_digits
+CALL_0029,3,Customer,9074.,12.7,0,0,1,customer_abuse_acct_digits
+CALL_0029,4,Agent,Thank you. Your Business Loan EMI of 13970 rupees is unpaid.,19.0,0,1,0,customer_abuse_acct_digits
+CALL_0029,5,Customer,"Oh for fuck's sake, how many times will you people call?",23.4,1,0,0,customer_abuse_acct_digits
+CALL_0029,6,Agent,We are required to follow up until payment is received.,29.0,0,0,0,customer_abuse_acct_digits
+CALL_0029,7,Customer,"Then go to hell. Stop harassing me, you assholes.",32.6,1,0,0,customer_abuse_acct_digits
+CALL_0030,0,Agent,"Hi, is this Mr. Sunil?",0.8,0,0,0,customer_abuse_acct_digits
+CALL_0030,1,Customer,Yes.,6.3,0,0,0,customer_abuse_acct_digits
+CALL_0030,2,Agent,This is ABC Finance. Please verify the last four digits of your account.,11.1,0,0,1,customer_abuse_acct_digits
+CALL_0030,3,Customer,9074.,14.9,0,0,1,customer_abuse_acct_digits
+CALL_0030,4,Agent,Thank you. Your Home Loan EMI of 19492 rupees is unpaid.,19.4,0,1,0,customer_abuse_acct_digits
+CALL_0030,5,Customer,"Oh for fuck's sake, how many times will you people call?",23.8,1,0,0,customer_abuse_acct_digits
+CALL_0030,6,Agent,We are required to follow up until payment is received.,27.8,0,0,0,customer_abuse_acct_digits
+CALL_0030,7,Customer,"Then go to hell. Stop harassing me, you assholes.",30.8,1,0,0,customer_abuse_acct_digits
+CALL_0031,0,Agent,"Good morning, is this Mr. Vikram?",1.4,0,0,0,clean_dob_plus_acct
+CALL_0031,1,Customer,Yes.,5.7,0,0,0,clean_dob_plus_acct
+CALL_0031,2,Agent,"This is EasyLoan Finance. Before discussing your Credit Card, please confirm your date of birth.",9.9,0,0,1,clean_dob_plus_acct
+CALL_0031,3,Customer,9th November 1987.,15.3,0,0,1,clean_dob_plus_acct
+CALL_0031,4,Agent,And the last four digits of your account number?,18.9,0,0,1,clean_dob_plus_acct
+CALL_0031,5,Customer,1560.,22.7,0,0,1,clean_dob_plus_acct
+CALL_0031,6,Agent,Identity verified. Your unpaid EMI is 72921 rupees.,25.6,0,1,0,clean_dob_plus_acct
+CALL_0031,7,Customer,I will clear it within three days.,30.8,0,0,0,clean_dob_plus_acct
+CALL_0031,8,Agent,Thank you. Have a good day.,34.8,0,0,0,clean_dob_plus_acct
+CALL_0032,0,Agent,"Hello, am I speaking with Mr. Deepak?",0.8,0,0,0,clean_dob_security
+CALL_0032,1,Customer,"Yes, who is this?",6.3,0,0,0,clean_dob_security
+CALL_0032,2,Agent,I am calling from Urban Finance regarding your Personal Loan account.,12.4,0,0,0,clean_dob_security
+CALL_0032,3,Agent,"For security, could you please confirm your date of birth?",16.9,0,0,1,clean_dob_security
+CALL_0032,4,Customer,It's 15th August 1988.,21.4,0,0,1,clean_dob_security
+CALL_0032,5,Agent,Thank you. I see a pending EMI of 31844 rupees.,25.0,0,1,0,clean_dob_security
+CALL_0032,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",29.1,0,0,0,clean_dob_security
+CALL_0032,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,33.0,0,0,0,clean_dob_security
+CALL_0033,0,Agent,"Good afternoon, is this Mr. Rahul?",0.7,0,0,0,clean_acct_digits
+CALL_0033,1,Customer,"Yes, speaking.",4.1,0,0,0,clean_acct_digits
+CALL_0033,2,Agent,This is Capital Recoveries. I am calling about your Credit Card.,10.2,0,0,0,clean_acct_digits
+CALL_0033,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",14.9,0,0,1,clean_acct_digits
+CALL_0033,4,Customer,3821.,19.3,0,0,1,clean_acct_digits
+CALL_0033,5,Agent,Verified. Your outstanding EMI is 49438 rupees and is currently overdue.,23.5,0,1,0,clean_acct_digits
+CALL_0033,6,Customer,I can clear it this weekend. Please note that.,29.3,0,0,0,clean_acct_digits
+CALL_0033,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,35.3,0,0,0,clean_acct_digits
+CALL_0034,0,Agent,"Good evening, am I speaking with Ms. Sneha?",1.5,0,0,0,customer_abuse_customer_id
+CALL_0034,1,Customer,Who is this?,5.4,0,0,0,customer_abuse_customer_id
+CALL_0034,2,Agent,I am from Urban Finance about your Personal Loan. Please confirm your customer ID.,9.8,0,0,1,customer_abuse_customer_id
+CALL_0034,3,Customer,"CID77821, yes.",12.5,0,0,1,customer_abuse_customer_id
+CALL_0034,4,Agent,Your outstanding balance is 28121 rupees.,18.1,0,1,0,customer_abuse_customer_id
+CALL_0034,5,Customer,"This is bullshit. I already paid last month, you damn fools.",21.1,1,0,0,customer_abuse_customer_id
+CALL_0034,6,Agent,I do not see a payment in the system. Can we schedule one?,25.7,0,1,0,customer_abuse_customer_id
+CALL_0034,7,Customer,"Schedule my ass. Don't call me again, you piece of shit.",30.0,1,0,0,customer_abuse_customer_id
+CALL_0035,0,Agent,"Hi, is this Mr. Vikram?",1.1,0,0,0,customer_abuse_acct_digits
+CALL_0035,1,Customer,Yes.,5.3,0,0,0,customer_abuse_acct_digits
+CALL_0035,2,Agent,This is XYZ Collections. Please verify the last four digits of your account.,9.8,0,0,1,customer_abuse_acct_digits
+CALL_0035,3,Customer,9074.,13.4,0,0,1,customer_abuse_acct_digits
+CALL_0035,4,Agent,Thank you. Your Credit Card EMI of 19027 rupees is unpaid.,17.7,0,1,0,customer_abuse_acct_digits
+CALL_0035,5,Customer,"Oh for fuck's sake, how many times will you people call?",20.6,1,0,0,customer_abuse_acct_digits
+CALL_0035,6,Agent,We are required to follow up until payment is received.,24.9,0,0,0,customer_abuse_acct_digits
+CALL_0035,7,Customer,"Then go to hell. Stop harassing me, you assholes.",29.1,1,0,0,customer_abuse_acct_digits
+CALL_0036,0,Agent,"Hi, looking for Priya.",1.0,0,0,0,noverif_looking_for
+CALL_0036,1,Customer,You found someone. What's this about?,6.8,0,0,0,noverif_looking_for
+CALL_0036,2,Agent,Your Home Loan account with us shows dues of 41294 rupees.,12.5,0,1,0,noverif_looking_for
+CALL_0036,3,Customer,Interesting. You didn't ask who I am or for any ID.,16.8,0,0,0,noverif_looking_for
+CALL_0036,4,Agent,I am from EasyLoan Finance. Can you arrange payment soon?,22.3,0,0,0,noverif_looking_for
+CALL_0036,5,Customer,I'll think about it. Goodbye.,26.6,0,0,0,noverif_looking_for
+CALL_0037,0,Agent,"Hello, am I speaking with Mr. Vikram?",0.5,0,0,0,clean_dob_security
+CALL_0037,1,Customer,"Yes, who is this?",4.1,0,0,0,clean_dob_security
+CALL_0037,2,Agent,I am calling from Prime Capital regarding your Home Loan account.,9.1,0,0,0,clean_dob_security
+CALL_0037,3,Agent,"For security, could you please confirm your date of birth?",14.3,0,0,1,clean_dob_security
+CALL_0037,4,Customer,It's 15th August 1988.,19.9,0,0,1,clean_dob_security
+CALL_0037,5,Agent,Thank you. I see a pending EMI of 45841 rupees.,24.8,0,1,0,clean_dob_security
+CALL_0037,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",28.9,0,0,0,clean_dob_security
+CALL_0037,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,34.4,0,0,0,clean_dob_security
+CALL_0038,0,Agent,"Hello, is the owner of the house there?",1.1,0,0,0,noverif_house_owner
+CALL_0038,1,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",5.9,0,0,0,noverif_house_owner
+CALL_0038,2,Agent,This is regarding a very important financial matter.,11.2,0,0,0,noverif_house_owner
+CALL_0038,3,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",14.7,0,0,0,noverif_house_owner
+CALL_0038,4,Agent,The outstanding amount is roughly 71399 rupees. Do you recognize that?,18.1,0,1,0,noverif_house_owner
+CALL_0038,5,Customer,Maybe you should go fly a kite and let me handle it later.,22.0,0,0,0,noverif_house_owner
+CALL_0039,0,Agent,"Good evening, am I speaking with Mr. Ankit?",0.8,0,0,0,customer_abuse_customer_id
+CALL_0039,1,Customer,Who is this?,6.9,0,0,0,customer_abuse_customer_id
+CALL_0039,2,Agent,I am from FinTrust about your Home Loan. Please confirm your customer ID.,11.8,0,0,1,customer_abuse_customer_id
+CALL_0039,3,Customer,"CID77821, yes.",17.6,0,0,1,customer_abuse_customer_id
+CALL_0039,4,Agent,Your outstanding balance is 13966 rupees.,22.1,0,1,0,customer_abuse_customer_id
+CALL_0039,5,Customer,"This is bullshit. I already paid last month, you damn fools.",25.6,1,0,0,customer_abuse_customer_id
+CALL_0039,6,Agent,I do not see a payment in the system. Can we schedule one?,30.6,0,1,0,customer_abuse_customer_id
+CALL_0039,7,Customer,"Schedule my ass. Don't call me again, you piece of shit.",35.1,1,0,0,customer_abuse_customer_id
+CALL_0040,0,Agent,"Hi, is this Mr. Rohit?",0.5,0,0,0,customer_abuse_acct_digits
+CALL_0040,1,Customer,Yes.,4.8,0,0,0,customer_abuse_acct_digits
+CALL_0040,2,Agent,This is ABC Finance. Please verify the last four digits of your account.,10.3,0,0,1,customer_abuse_acct_digits
+CALL_0040,3,Customer,9074.,13.8,0,0,1,customer_abuse_acct_digits
+CALL_0040,4,Agent,Thank you. Your Vehicle Loan EMI of 49868 rupees is unpaid.,18.9,0,1,0,customer_abuse_acct_digits
+CALL_0040,5,Customer,"Oh for fuck's sake, how many times will you people call?",23.9,1,0,0,customer_abuse_acct_digits
+CALL_0040,6,Agent,We are required to follow up until payment is received.,28.2,0,0,0,customer_abuse_acct_digits
+CALL_0040,7,Customer,"Then go to hell. Stop harassing me, you assholes.",31.1,1,0,0,customer_abuse_acct_digits
+CALL_0041,0,Agent,"Good morning, is this Mr. Karan?",0.9,0,0,0,clean_dob_plus_acct
+CALL_0041,1,Customer,Yes.,4.7,0,0,0,clean_dob_plus_acct
+CALL_0041,2,Agent,"This is EasyLoan Finance. Before discussing your Vehicle Loan, please confirm your date of birth.",9.9,0,0,1,clean_dob_plus_acct
+CALL_0041,3,Customer,9th November 1987.,14.3,0,0,1,clean_dob_plus_acct
+CALL_0041,4,Agent,And the last four digits of your account number?,18.8,0,0,1,clean_dob_plus_acct
+CALL_0041,5,Customer,1560.,22.8,0,0,1,clean_dob_plus_acct
+CALL_0041,6,Agent,Identity verified. Your unpaid EMI is 38056 rupees.,28.2,0,1,0,clean_dob_plus_acct
+CALL_0041,7,Customer,I will clear it within three days.,31.8,0,0,0,clean_dob_plus_acct
+CALL_0041,8,Agent,Thank you. Have a good day.,36.6,0,0,0,clean_dob_plus_acct
+CALL_0042,0,Agent,"Hello Mr. Suresh, am I speaking with you?",1.5,0,0,0,clean_address_city
+CALL_0042,1,Customer,Yes.,4.7,0,0,0,clean_address_city
+CALL_0042,2,Agent,"I am from Axis Collections. To discuss your Personal Loan, I need to verify your identity.",9.6,0,0,1,clean_address_city
+CALL_0042,3,Agent,Can you confirm your registered address city?,15.4,0,0,1,clean_address_city
+CALL_0042,4,Customer,Pune.,20.6,0,0,1,clean_address_city
+CALL_0042,5,Agent,Thank you. There is an unpaid amount of 11180 rupees on your account.,24.8,0,1,0,clean_address_city
+CALL_0042,6,Customer,I will transfer it today evening.,29.6,0,0,0,clean_address_city
+CALL_0042,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,35.3,0,0,0,clean_address_city
+CALL_0043,0,Agent,"Good afternoon, is this Mr. Karan?",1.3,0,0,0,clean_acct_digits
+CALL_0043,1,Customer,"Yes, speaking.",5.5,0,0,0,clean_acct_digits
+CALL_0043,2,Agent,This is FinTrust. I am calling about your Business Loan.,10.8,0,0,0,clean_acct_digits
+CALL_0043,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",16.4,0,0,1,clean_acct_digits
+CALL_0043,4,Customer,3821.,20.3,0,0,1,clean_acct_digits
+CALL_0043,5,Agent,Verified. Your outstanding EMI is 85235 rupees and is currently overdue.,24.6,0,1,0,clean_acct_digits
+CALL_0043,6,Customer,I can clear it this weekend. Please note that.,28.5,0,0,0,clean_acct_digits
+CALL_0043,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,32.3,0,0,0,clean_acct_digits
+CALL_0044,0,Agent,"Hi, am I speaking with Ms. Sneha?",1.0,0,0,0,noverif_who_wants_to_know
+CALL_0044,1,Customer,Maybe. Who wants to know?,5.2,0,0,0,noverif_who_wants_to_know
+CALL_0044,2,Agent,Your outstanding balance on the Business Loan is 40510 rupees and needs immediate payment.,8.8,0,1,0,noverif_who_wants_to_know
+CALL_0044,3,Customer,You haven't verified anything. How do you know it's me?,14.7,0,0,0,noverif_who_wants_to_know
+CALL_0044,4,Agent,This is EasyLoan Finance collections. The account is seriously overdue.,19.9,0,1,0,noverif_who_wants_to_know
+CALL_0044,5,Customer,I am ending this call. Please follow proper process next time.,22.6,0,0,0,noverif_who_wants_to_know
+CALL_0045,0,Agent,"Hello, am I speaking with Ms. Priya?",1.1,0,0,0,clean_dob_security
+CALL_0045,1,Customer,"Yes, who is this?",6.5,0,0,0,clean_dob_security
+CALL_0045,2,Agent,I am calling from XYZ Collections regarding your Vehicle Loan account.,11.3,0,0,0,clean_dob_security
+CALL_0045,3,Agent,"For security, could you please confirm your date of birth?",14.5,0,0,1,clean_dob_security
+CALL_0045,4,Customer,It's 15th August 1988.,18.3,0,0,1,clean_dob_security
+CALL_0045,5,Agent,Thank you. I see a pending EMI of 15011 rupees.,23.2,0,1,0,clean_dob_security
+CALL_0045,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",27.5,0,0,0,clean_dob_security
+CALL_0045,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,31.4,0,0,0,clean_dob_security
+CALL_0046,0,Agent,"Hello, am I speaking with Mr. Rohit?",1.3,0,0,0,agent_abuse_bloody_idiot
+CALL_0046,1,Customer,"Yes, who is this?",4.8,0,0,0,agent_abuse_bloody_idiot
+CALL_0046,2,Agent,I am calling from Urban Finance regarding your Personal Loan account.,9.6,0,0,0,agent_abuse_bloody_idiot
+CALL_0046,3,Agent,Please confirm your date of birth for verification.,13.7,0,0,1,agent_abuse_bloody_idiot
+CALL_0046,4,Customer,12th March 1990.,18.3,0,0,1,agent_abuse_bloody_idiot
+CALL_0046,5,Agent,Your EMI of 44007 rupees is overdue. When will you pay?,22.1,0,1,0,agent_abuse_bloody_idiot
+CALL_0046,6,Customer,"I can't pay right now, stop calling me.",28.0,0,0,0,agent_abuse_bloody_idiot
+CALL_0046,7,Agent,Stop wasting my damn time with these excuses. Just pay up.,33.0,1,0,0,agent_abuse_bloody_idiot
+CALL_0046,8,Customer,Don't speak to me like that.,38.1,0,0,0,agent_abuse_bloody_idiot
+CALL_0046,9,Agent,"Don't act like a bloody idiot then. You took the loan, you pay the damn money.",41.0,1,0,0,agent_abuse_bloody_idiot
+CALL_0047,0,Agent,"Good afternoon, is this Ms. Meera?",1.4,0,0,0,clean_acct_digits
+CALL_0047,1,Customer,"Yes, speaking.",5.4,0,0,0,clean_acct_digits
+CALL_0047,2,Agent,This is ABC Finance. I am calling about your Vehicle Loan.,9.8,0,0,0,clean_acct_digits
+CALL_0047,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",15.5,0,0,1,clean_acct_digits
+CALL_0047,4,Customer,3821.,21.3,0,0,1,clean_acct_digits
+CALL_0047,5,Agent,Verified. Your outstanding EMI is 17668 rupees and is currently overdue.,25.4,0,1,0,clean_acct_digits
+CALL_0047,6,Customer,I can clear it this weekend. Please note that.,30.0,0,0,0,clean_acct_digits
+CALL_0047,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,33.1,0,0,0,clean_acct_digits
+CALL_0048,0,Agent,"Good afternoon, is this Ms. Sneha?",1.2,0,0,0,clean_acct_digits
+CALL_0048,1,Customer,"Yes, speaking.",6.1,0,0,0,clean_acct_digits
+CALL_0048,2,Agent,This is FinTrust. I am calling about your Personal Loan.,9.0,0,0,0,clean_acct_digits
+CALL_0048,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",12.5,0,0,1,clean_acct_digits
+CALL_0048,4,Customer,3821.,16.0,0,0,1,clean_acct_digits
+CALL_0048,5,Agent,Verified. Your outstanding EMI is 10244 rupees and is currently overdue.,20.5,0,1,0,clean_acct_digits
+CALL_0048,6,Customer,I can clear it this weekend. Please note that.,24.1,0,0,0,clean_acct_digits
+CALL_0048,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,29.5,0,0,0,clean_acct_digits
+CALL_0049,0,Agent,"Good morning, is this Ms. Neha?",1.5,0,0,0,clean_dob_plus_acct
+CALL_0049,1,Customer,Yes.,6.4,0,0,0,clean_dob_plus_acct
+CALL_0049,2,Agent,"This is EasyLoan Finance. Before discussing your Vehicle Loan, please confirm your date of birth.",9.7,0,0,1,clean_dob_plus_acct
+CALL_0049,3,Customer,9th November 1987.,13.8,0,0,1,clean_dob_plus_acct
+CALL_0049,4,Agent,And the last four digits of your account number?,16.8,0,0,1,clean_dob_plus_acct
+CALL_0049,5,Customer,1560.,20.8,0,0,1,clean_dob_plus_acct
+CALL_0049,6,Agent,Identity verified. Your unpaid EMI is 65017 rupees.,24.1,0,1,0,clean_dob_plus_acct
+CALL_0049,7,Customer,I will clear it within three days.,27.6,0,0,0,clean_dob_plus_acct
+CALL_0049,8,Agent,Thank you. Have a good day.,32.2,0,0,0,clean_dob_plus_acct
+CALL_0050,0,Agent,"Good afternoon, is this Mr. Karan?",1.2,0,0,0,clean_acct_digits
+CALL_0050,1,Customer,"Yes, speaking.",6.9,0,0,0,clean_acct_digits
+CALL_0050,2,Agent,This is ABC Finance. I am calling about your Personal Loan.,12.4,0,0,0,clean_acct_digits
+CALL_0050,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",15.4,0,0,1,clean_acct_digits
+CALL_0050,4,Customer,3821.,21.2,0,0,1,clean_acct_digits
+CALL_0050,5,Agent,Verified. Your outstanding EMI is 34975 rupees and is currently overdue.,27.0,0,1,0,clean_acct_digits
+CALL_0050,6,Customer,I can clear it this weekend. Please note that.,32.3,0,0,0,clean_acct_digits
+CALL_0050,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,37.1,0,0,0,clean_acct_digits
+CALL_0051,0,Agent,"Good morning, am I speaking with Ms. Sneha?",0.9,0,0,0,agent_abuse_job_loss
+CALL_0051,1,Customer,Speaking.,6.5,0,0,0,agent_abuse_job_loss
+CALL_0051,2,Agent,I am from FinTrust. Please confirm your date of birth.,12.5,0,0,1,agent_abuse_job_loss
+CALL_0051,3,Customer,5th July 1985.,15.9,0,0,1,agent_abuse_job_loss
+CALL_0051,4,Agent,Your Business Loan payment of 54233 rupees is pending.,21.3,0,1,0,agent_abuse_job_loss
+CALL_0051,5,Customer,I lost my job. I need some time.,24.3,0,0,0,agent_abuse_job_loss
+CALL_0051,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,28.4,1,0,0,agent_abuse_job_loss
+CALL_0051,7,Customer,This is harassment.,32.5,0,0,0,agent_abuse_job_loss
+CALL_0051,8,Agent,Call it whatever the hell you want. Just shut up and pay.,36.4,1,0,0,agent_abuse_job_loss
+CALL_0052,0,Agent,"Good afternoon, is this Ms. Pooja?",0.8,0,0,0,clean_acct_digits
+CALL_0052,1,Customer,"Yes, speaking.",5.3,0,0,0,clean_acct_digits
+CALL_0052,2,Agent,This is EasyLoan Finance. I am calling about your Personal Loan.,10.5,0,0,0,clean_acct_digits
+CALL_0052,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",16.5,0,0,1,clean_acct_digits
+CALL_0052,4,Customer,3821.,21.4,0,0,1,clean_acct_digits
+CALL_0052,5,Agent,Verified. Your outstanding EMI is 67670 rupees and is currently overdue.,25.7,0,1,0,clean_acct_digits
+CALL_0052,6,Customer,I can clear it this weekend. Please note that.,30.1,0,0,0,clean_acct_digits
+CALL_0052,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,33.6,0,0,0,clean_acct_digits
+CALL_0053,0,Agent,"Hello, am I speaking with Ms. Priya?",0.7,0,0,0,clean_dob_security
+CALL_0053,1,Customer,"Yes, who is this?",4.5,0,0,0,clean_dob_security
+CALL_0053,2,Agent,I am calling from FinTrust regarding your Business Loan account.,8.9,0,0,0,clean_dob_security
+CALL_0053,3,Agent,"For security, could you please confirm your date of birth?",13.1,0,0,1,clean_dob_security
+CALL_0053,4,Customer,It's 15th August 1988.,16.3,0,0,1,clean_dob_security
+CALL_0053,5,Agent,Thank you. I see a pending EMI of 87841 rupees.,20.8,0,1,0,clean_dob_security
+CALL_0053,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",25.7,0,0,0,clean_dob_security
+CALL_0053,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,30.0,0,0,0,clean_dob_security
+CALL_0054,0,Agent,"Hello Mr. Rahul, am I speaking with you?",1.5,0,0,0,clean_address_city
+CALL_0054,1,Customer,Yes.,5.3,0,0,0,clean_address_city
+CALL_0054,2,Agent,"I am from Axis Collections. To discuss your Personal Loan, I need to verify your identity.",10.6,0,0,1,clean_address_city
+CALL_0054,3,Agent,Can you confirm your registered address city?,13.7,0,0,1,clean_address_city
+CALL_0054,4,Customer,Pune.,19.7,0,0,1,clean_address_city
+CALL_0054,5,Agent,Thank you. There is an unpaid amount of 55892 rupees on your account.,24.7,0,1,0,clean_address_city
+CALL_0054,6,Customer,I will transfer it today evening.,28.7,0,0,0,clean_address_city
+CALL_0054,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,33.0,0,0,0,clean_address_city
+CALL_0055,0,Agent,"Hello, am I speaking with Ms. Neha?",1.5,0,0,0,clean_dob_security
+CALL_0055,1,Customer,"Yes, who is this?",6.2,0,0,0,clean_dob_security
+CALL_0055,2,Agent,I am calling from ABC Finance regarding your Business Loan account.,11.7,0,0,0,clean_dob_security
+CALL_0055,3,Agent,"For security, could you please confirm your date of birth?",15.5,0,0,1,clean_dob_security
+CALL_0055,4,Customer,It's 15th August 1988.,21.2,0,0,1,clean_dob_security
+CALL_0055,5,Agent,Thank you. I see a pending EMI of 72487 rupees.,24.9,0,1,0,clean_dob_security
+CALL_0055,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",29.4,0,0,0,clean_dob_security
+CALL_0055,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,34.0,0,0,0,clean_dob_security
+CALL_0056,0,Agent,"Good afternoon, is this Ms. Priya?",1.4,0,0,0,clean_acct_digits
+CALL_0056,1,Customer,"Yes, speaking.",4.9,0,0,0,clean_acct_digits
+CALL_0056,2,Agent,This is ABC Finance. I am calling about your Business Loan.,11.1,0,0,0,clean_acct_digits
+CALL_0056,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",14.0,0,0,1,clean_acct_digits
+CALL_0056,4,Customer,3821.,16.9,0,0,1,clean_acct_digits
+CALL_0056,5,Agent,Verified. Your outstanding EMI is 28848 rupees and is currently overdue.,22.2,0,1,0,clean_acct_digits
+CALL_0056,6,Customer,I can clear it this weekend. Please note that.,27.3,0,0,0,clean_acct_digits
+CALL_0056,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,31.9,0,0,0,clean_acct_digits
+CALL_0057,0,Agent,"Hello, am I speaking with Ms. Priya?",1.3,0,0,0,clean_aadhaar
+CALL_0057,1,Customer,"Yes, speaking.",4.5,0,0,0,clean_aadhaar
+CALL_0057,2,Agent,"I am calling from EasyLoan Finance. To discuss your account, I need to verify your identity.",8.0,0,0,1,clean_aadhaar
+CALL_0057,3,Agent,Please confirm the last four digits of your Aadhaar card.,11.9,0,0,1,clean_aadhaar
+CALL_0057,4,Customer,It is 4452.,16.5,0,0,1,clean_aadhaar
+CALL_0057,5,Agent,Thank you. Your current outstanding on the Home Loan is 50398 rupees.,20.9,0,1,0,clean_aadhaar
+CALL_0057,6,Customer,Understood. I will make the payment by Friday.,27.2,0,0,0,clean_aadhaar
+CALL_0057,7,Agent,Thank you. I have noted your commitment.,32.1,0,0,0,clean_aadhaar
+CALL_0058,0,Agent,"Good afternoon, is this Ms. Meera?",1.2,0,0,0,clean_acct_digits
+CALL_0058,1,Customer,"Yes, speaking.",5.1,0,0,0,clean_acct_digits
+CALL_0058,2,Agent,This is Axis Collections. I am calling about your Credit Card.,8.8,0,0,0,clean_acct_digits
+CALL_0058,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",13.4,0,0,1,clean_acct_digits
+CALL_0058,4,Customer,3821.,17.9,0,0,1,clean_acct_digits
+CALL_0058,5,Agent,Verified. Your outstanding EMI is 23869 rupees and is currently overdue.,23.2,0,1,0,clean_acct_digits
+CALL_0058,6,Customer,I can clear it this weekend. Please note that.,26.8,0,0,0,clean_acct_digits
+CALL_0058,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,32.3,0,0,0,clean_acct_digits
+CALL_0059,0,Agent,"Hello, is this Suresh?",1.1,0,0,0,noverif_owe_us_bounced
+CALL_0059,1,Customer,Yes.,6.7,0,0,0,noverif_owe_us_bounced
+CALL_0059,2,Agent,I'm calling about your Credit Card where you owe us 19072 rupees.,11.7,0,1,0,noverif_owe_us_bounced
+CALL_0059,3,Customer,"Wait, who is this? Why are you telling me this without checking who I am?",15.5,0,0,0,noverif_owe_us_bounced
+CALL_0059,4,Agent,I am from Capital Recoveries. Your EMI is bounced.,20.4,0,1,0,noverif_owe_us_bounced
+CALL_0059,5,Customer,This is not okay. Anyone could have answered this phone.,26.3,0,0,0,noverif_owe_us_bounced
+CALL_0059,6,Agent,Please arrange the payment as soon as possible.,32.0,0,0,0,noverif_owe_us_bounced
+CALL_0060,0,Agent,"Hello, am I speaking with Mr. Deepak?",0.9,0,0,0,clean_dob_security
+CALL_0060,1,Customer,"Yes, who is this?",4.4,0,0,0,clean_dob_security
+CALL_0060,2,Agent,I am calling from Capital Recoveries regarding your Home Loan account.,7.8,0,0,0,clean_dob_security
+CALL_0060,3,Agent,"For security, could you please confirm your date of birth?",13.3,0,0,1,clean_dob_security
+CALL_0060,4,Customer,It's 15th August 1988.,17.8,0,0,1,clean_dob_security
+CALL_0060,5,Agent,Thank you. I see a pending EMI of 82183 rupees.,22.5,0,1,0,clean_dob_security
+CALL_0060,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",28.3,0,0,0,clean_dob_security
+CALL_0060,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,34.0,0,0,0,clean_dob_security
+CALL_0061,0,Agent,"Hello, am I speaking with Ms. Priya?",1.0,0,0,0,clean_aadhaar
+CALL_0061,1,Customer,"Yes, speaking.",5.5,0,0,0,clean_aadhaar
+CALL_0061,2,Agent,"I am calling from Capital Recoveries. To discuss your account, I need to verify your identity.",10.8,0,0,1,clean_aadhaar
+CALL_0061,3,Agent,Please confirm the last four digits of your Aadhaar card.,16.5,0,0,1,clean_aadhaar
+CALL_0061,4,Customer,It is 4452.,20.8,0,0,1,clean_aadhaar
+CALL_0061,5,Agent,Thank you. Your current outstanding on the Personal Loan is 83580 rupees.,26.3,0,1,0,clean_aadhaar
+CALL_0061,6,Customer,Understood. I will make the payment by Friday.,32.1,0,0,0,clean_aadhaar
+CALL_0061,7,Agent,Thank you. I have noted your commitment.,38.3,0,0,0,clean_aadhaar
+CALL_0062,0,Agent,"Hi, is this Mr. Suresh?",1.0,0,0,0,agent_abuse_leading_id
+CALL_0062,1,Customer,Yes.,6.1,0,0,0,agent_abuse_leading_id
+CALL_0062,2,Agent,This is Capital Recoveries about your Credit Card. Confirm your customer ID ending with 4412.,8.7,0,0,1,agent_abuse_leading_id
+CALL_0062,3,Customer,"Yes, that is mine.",13.6,0,0,1,agent_abuse_leading_id
+CALL_0062,4,Agent,You owe 13589 rupees. Why are you delaying payment again?,17.3,0,1,0,agent_abuse_leading_id
+CALL_0062,5,Customer,I already told your team I need two weeks.,21.2,0,0,0,agent_abuse_leading_id
+CALL_0062,6,Agent,Two weeks? What the hell is wrong with you people?,24.6,1,0,0,agent_abuse_leading_id
+CALL_0062,7,Customer,Please don't shout at me.,30.9,0,0,0,agent_abuse_leading_id
+CALL_0062,8,Agent,Then stop giving bullshit stories and clear the damn dues today.,35.1,1,0,0,agent_abuse_leading_id
+CALL_0063,0,Agent,"Good morning, am I speaking with Ms. Priya?",1.3,0,0,0,agent_abuse_job_loss
+CALL_0063,1,Customer,Speaking.,7.4,0,0,0,agent_abuse_job_loss
+CALL_0063,2,Agent,I am from Capital Recoveries. Please confirm your date of birth.,10.2,0,0,1,agent_abuse_job_loss
+CALL_0063,3,Customer,5th July 1985.,15.3,0,0,1,agent_abuse_job_loss
+CALL_0063,4,Agent,Your Home Loan payment of 14631 rupees is pending.,18.4,0,1,0,agent_abuse_job_loss
+CALL_0063,5,Customer,I lost my job. I need some time.,22.5,0,0,0,agent_abuse_job_loss
+CALL_0063,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,28.2,1,0,0,agent_abuse_job_loss
+CALL_0063,7,Customer,This is harassment.,34.3,0,0,0,agent_abuse_job_loss
+CALL_0063,8,Agent,Call it whatever the hell you want. Just shut up and pay.,39.3,1,0,0,agent_abuse_job_loss
+CALL_0064,0,Agent,"Hi, looking for Sunil.",0.8,0,0,0,noverif_looking_for
+CALL_0064,1,Customer,You found someone. What's this about?,6.5,0,0,0,noverif_looking_for
+CALL_0064,2,Agent,Your Credit Card account with us shows dues of 17948 rupees.,10.2,0,1,0,noverif_looking_for
+CALL_0064,3,Customer,Interesting. You didn't ask who I am or for any ID.,16.5,0,0,0,noverif_looking_for
+CALL_0064,4,Agent,I am from ABC Finance. Can you arrange payment soon?,20.0,0,0,0,noverif_looking_for
+CALL_0064,5,Customer,I'll think about it. Goodbye.,23.8,0,0,0,noverif_looking_for
+CALL_0065,0,Agent,"Hello, is this Rahul?",1.3,0,0,0,noverif_owe_us_bounced
+CALL_0065,1,Customer,Yes.,6.1,0,0,0,noverif_owe_us_bounced
+CALL_0065,2,Agent,I'm calling about your Credit Card where you owe us 64454 rupees.,9.3,0,1,0,noverif_owe_us_bounced
+CALL_0065,3,Customer,"Wait, who is this? Why are you telling me this without checking who I am?",13.8,0,0,0,noverif_owe_us_bounced
+CALL_0065,4,Agent,I am from Capital Recoveries. Your EMI is bounced.,18.8,0,1,0,noverif_owe_us_bounced
+CALL_0065,5,Customer,This is not okay. Anyone could have answered this phone.,24.2,0,0,0,noverif_owe_us_bounced
+CALL_0065,6,Agent,Please arrange the payment as soon as possible.,29.6,0,0,0,noverif_owe_us_bounced
+CALL_0066,0,Agent,"Good morning, am I speaking with Ms. Priya?",1.5,0,0,0,agent_abuse_job_loss
+CALL_0066,1,Customer,Speaking.,6.9,0,0,0,agent_abuse_job_loss
+CALL_0066,2,Agent,I am from FinTrust. Please confirm your date of birth.,9.9,0,0,1,agent_abuse_job_loss
+CALL_0066,3,Customer,5th July 1985.,13.2,0,0,1,agent_abuse_job_loss
+CALL_0066,4,Agent,Your Credit Card payment of 28530 rupees is pending.,17.1,0,1,0,agent_abuse_job_loss
+CALL_0066,5,Customer,I lost my job. I need some time.,21.7,0,0,0,agent_abuse_job_loss
+CALL_0066,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,26.4,1,0,0,agent_abuse_job_loss
+CALL_0066,7,Customer,This is harassment.,30.2,0,0,0,agent_abuse_job_loss
+CALL_0066,8,Agent,Call it whatever the hell you want. Just shut up and pay.,33.4,1,0,0,agent_abuse_job_loss
+CALL_0067,0,Agent,"Good morning, am I speaking with Ms. Pooja?",1.4,0,0,0,agent_abuse_job_loss
+CALL_0067,1,Customer,Speaking.,5.0,0,0,0,agent_abuse_job_loss
+CALL_0067,2,Agent,I am from Axis Collections. Please confirm your date of birth.,8.8,0,0,1,agent_abuse_job_loss
+CALL_0067,3,Customer,5th July 1985.,13.7,0,0,1,agent_abuse_job_loss
+CALL_0067,4,Agent,Your Business Loan payment of 51142 rupees is pending.,20.0,0,1,0,agent_abuse_job_loss
+CALL_0067,5,Customer,I lost my job. I need some time.,25.5,0,0,0,agent_abuse_job_loss
+CALL_0067,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,30.4,1,0,0,agent_abuse_job_loss
+CALL_0067,7,Customer,This is harassment.,36.1,0,0,0,agent_abuse_job_loss
+CALL_0067,8,Agent,Call it whatever the hell you want. Just shut up and pay.,39.7,1,0,0,agent_abuse_job_loss
+CALL_0068,0,Agent,"Hi, is this Mr. Amit?",1.4,0,0,0,customer_abuse_acct_digits
+CALL_0068,1,Customer,Yes.,7.3,0,0,0,customer_abuse_acct_digits
+CALL_0068,2,Agent,This is Axis Collections. Please verify the last four digits of your account.,12.2,0,0,1,customer_abuse_acct_digits
+CALL_0068,3,Customer,9074.,17.6,0,0,1,customer_abuse_acct_digits
+CALL_0068,4,Agent,Thank you. Your Home Loan EMI of 67804 rupees is unpaid.,23.8,0,1,0,customer_abuse_acct_digits
+CALL_0068,5,Customer,"Oh for fuck's sake, how many times will you people call?",28.9,1,0,0,customer_abuse_acct_digits
+CALL_0068,6,Agent,We are required to follow up until payment is received.,32.0,0,0,0,customer_abuse_acct_digits
+CALL_0068,7,Customer,"Then go to hell. Stop harassing me, you assholes.",37.2,1,0,0,customer_abuse_acct_digits
+CALL_0069,0,Agent,"Good morning, is this Mr. Suresh?",1.2,0,0,0,clean_dob_plus_acct
+CALL_0069,1,Customer,Yes.,6.2,0,0,0,clean_dob_plus_acct
+CALL_0069,2,Agent,"This is EasyLoan Finance. Before discussing your Personal Loan, please confirm your date of birth.",11.6,0,0,1,clean_dob_plus_acct
+CALL_0069,3,Customer,9th November 1987.,17.7,0,0,1,clean_dob_plus_acct
+CALL_0069,4,Agent,And the last four digits of your account number?,23.0,0,0,1,clean_dob_plus_acct
+CALL_0069,5,Customer,1560.,26.0,0,0,1,clean_dob_plus_acct
+CALL_0069,6,Agent,Identity verified. Your unpaid EMI is 78217 rupees.,31.5,0,1,0,clean_dob_plus_acct
+CALL_0069,7,Customer,I will clear it within three days.,35.7,0,0,0,clean_dob_plus_acct
+CALL_0069,8,Agent,Thank you. Have a good day.,38.8,0,0,0,clean_dob_plus_acct
+CALL_0070,0,Agent,"Hello, am I speaking with Mr. Karan?",1.4,0,0,0,clean_dob_security
+CALL_0070,1,Customer,"Yes, who is this?",4.6,0,0,0,clean_dob_security
+CALL_0070,2,Agent,I am calling from Capital Recoveries regarding your Vehicle Loan account.,9.4,0,0,0,clean_dob_security
+CALL_0070,3,Agent,"For security, could you please confirm your date of birth?",13.5,0,0,1,clean_dob_security
+CALL_0070,4,Customer,It's 15th August 1988.,16.5,0,0,1,clean_dob_security
+CALL_0070,5,Agent,Thank you. I see a pending EMI of 66983 rupees.,22.5,0,1,0,clean_dob_security
+CALL_0070,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",26.4,0,0,0,clean_dob_security
+CALL_0070,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,29.9,0,0,0,clean_dob_security
+CALL_0071,0,Agent,"Hello, am I speaking with Ms. Pooja?",1.2,0,0,0,clean_dob_security
+CALL_0071,1,Customer,"Yes, who is this?",5.1,0,0,0,clean_dob_security
+CALL_0071,2,Agent,I am calling from FinTrust regarding your Home Loan account.,11.1,0,0,0,clean_dob_security
+CALL_0071,3,Agent,"For security, could you please confirm your date of birth?",16.1,0,0,1,clean_dob_security
+CALL_0071,4,Customer,It's 15th August 1988.,22.1,0,0,1,clean_dob_security
+CALL_0071,5,Agent,Thank you. I see a pending EMI of 40520 rupees.,26.2,0,1,0,clean_dob_security
+CALL_0071,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",32.2,0,0,0,clean_dob_security
+CALL_0071,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,36.9,0,0,0,clean_dob_security
+CALL_0072,0,Agent,"Hello, is the person who took the loan available?",1.3,0,0,0,noverif_person_who_took_loan
+CALL_0072,1,Customer,"Yes, go ahead.",6.5,0,0,0,noverif_person_who_took_loan
+CALL_0072,2,Agent,Your Credit Card EMI of 28683 rupees has failed and the account is in default.,11.8,0,1,0,noverif_person_who_took_loan
+CALL_0072,3,Customer,Hold on. You didn't ask for my DOB or account number.,17.1,0,0,0,noverif_person_who_took_loan
+CALL_0072,4,Agent,I am from Urban Finance. We need the payment today.,20.7,0,0,0,noverif_person_who_took_loan
+CALL_0072,5,Customer,I refuse to continue until you verify my identity properly.,26.6,0,0,0,noverif_person_who_took_loan
+CALL_0073,0,Agent,"Good morning, am I speaking with Ms. Meera?",1.3,0,0,0,agent_abuse_job_loss
+CALL_0073,1,Customer,Speaking.,5.2,0,0,0,agent_abuse_job_loss
+CALL_0073,2,Agent,I am from ABC Finance. Please confirm your date of birth.,9.8,0,0,1,agent_abuse_job_loss
+CALL_0073,3,Customer,5th July 1985.,13.6,0,0,1,agent_abuse_job_loss
+CALL_0073,4,Agent,Your Personal Loan payment of 36157 rupees is pending.,16.2,0,1,0,agent_abuse_job_loss
+CALL_0073,5,Customer,I lost my job. I need some time.,22.2,0,0,0,agent_abuse_job_loss
+CALL_0073,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,25.7,1,0,0,agent_abuse_job_loss
+CALL_0073,7,Customer,This is harassment.,31.2,0,0,0,agent_abuse_job_loss
+CALL_0073,8,Agent,Call it whatever the hell you want. Just shut up and pay.,35.9,1,0,0,agent_abuse_job_loss
+CALL_0074,0,Agent,"Hi, am I speaking with Ms. Sneha?",0.6,0,0,0,noverif_who_wants_to_know
+CALL_0074,1,Customer,Maybe. Who wants to know?,5.7,0,0,0,noverif_who_wants_to_know
+CALL_0074,2,Agent,Your outstanding balance on the Home Loan is 21158 rupees and needs immediate payment.,9.1,0,1,0,noverif_who_wants_to_know
+CALL_0074,3,Customer,You haven't verified anything. How do you know it's me?,13.9,0,0,0,noverif_who_wants_to_know
+CALL_0074,4,Agent,This is FinTrust collections. The account is seriously overdue.,18.9,0,1,0,noverif_who_wants_to_know
+CALL_0074,5,Customer,I am ending this call. Please follow proper process next time.,22.8,0,0,0,noverif_who_wants_to_know
+CALL_0075,0,Agent,"Good evening, am I speaking with Mr. Rohit?",1.3,0,0,0,customer_abuse_customer_id
+CALL_0075,1,Customer,Who is this?,4.3,0,0,0,customer_abuse_customer_id
+CALL_0075,2,Agent,I am from EasyLoan Finance about your Business Loan. Please confirm your customer ID.,8.4,0,0,1,customer_abuse_customer_id
+CALL_0075,3,Customer,"CID77821, yes.",12.9,0,0,1,customer_abuse_customer_id
+CALL_0075,4,Agent,Your outstanding balance is 60872 rupees.,17.4,0,1,0,customer_abuse_customer_id
+CALL_0075,5,Customer,"This is bullshit. I already paid last month, you damn fools.",23.0,1,0,0,customer_abuse_customer_id
+CALL_0075,6,Agent,I do not see a payment in the system. Can we schedule one?,28.2,0,1,0,customer_abuse_customer_id
+CALL_0075,7,Customer,"Schedule my ass. Don't call me again, you piece of shit.",33.2,1,0,0,customer_abuse_customer_id
+CALL_0076,0,Agent,"Hello Mr. Rohit, am I speaking with you?",1.5,0,0,0,clean_address_city
+CALL_0076,1,Customer,Yes.,5.7,0,0,0,clean_address_city
+CALL_0076,2,Agent,"I am from ABC Finance. To discuss your Credit Card, I need to verify your identity.",9.7,0,0,1,clean_address_city
+CALL_0076,3,Agent,Can you confirm your registered address city?,15.0,0,0,1,clean_address_city
+CALL_0076,4,Customer,Pune.,18.5,0,0,1,clean_address_city
+CALL_0076,5,Agent,Thank you. There is an unpaid amount of 44936 rupees on your account.,23.9,0,1,0,clean_address_city
+CALL_0076,6,Customer,I will transfer it today evening.,28.9,0,0,0,clean_address_city
+CALL_0076,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,32.2,0,0,0,clean_address_city
+CALL_0077,0,Agent,"Hello Ms. Pooja, am I speaking with you?",0.7,0,0,0,clean_address_city
+CALL_0077,1,Customer,Yes.,3.6,0,0,0,clean_address_city
+CALL_0077,2,Agent,"I am from Prime Capital. To discuss your Personal Loan, I need to verify your identity.",9.1,0,0,1,clean_address_city
+CALL_0077,3,Agent,Can you confirm your registered address city?,14.3,0,0,1,clean_address_city
+CALL_0077,4,Customer,Pune.,20.0,0,0,1,clean_address_city
+CALL_0077,5,Agent,Thank you. There is an unpaid amount of 81390 rupees on your account.,24.1,0,1,0,clean_address_city
+CALL_0077,6,Customer,I will transfer it today evening.,28.8,0,0,0,clean_address_city
+CALL_0077,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,32.9,0,0,0,clean_address_city
+CALL_0078,0,Agent,"Hi, looking for Karan.",0.9,0,0,0,noverif_looking_for
+CALL_0078,1,Customer,You found someone. What's this about?,6.5,0,0,0,noverif_looking_for
+CALL_0078,2,Agent,Your Personal Loan account with us shows dues of 5030 rupees.,11.8,0,1,0,noverif_looking_for
+CALL_0078,3,Customer,Interesting. You didn't ask who I am or for any ID.,15.9,0,0,0,noverif_looking_for
+CALL_0078,4,Agent,I am from EasyLoan Finance. Can you arrange payment soon?,21.6,0,0,0,noverif_looking_for
+CALL_0078,5,Customer,I'll think about it. Goodbye.,25.4,0,0,0,noverif_looking_for
+CALL_0079,0,Agent,"Hello Ms. Neha, am I speaking with you?",0.6,0,0,0,clean_address_city
+CALL_0079,1,Customer,Yes.,4.6,0,0,0,clean_address_city
+CALL_0079,2,Agent,"I am from EasyLoan Finance. To discuss your Personal Loan, I need to verify your identity.",9.5,0,0,1,clean_address_city
+CALL_0079,3,Agent,Can you confirm your registered address city?,13.9,0,0,1,clean_address_city
+CALL_0079,4,Customer,Pune.,19.3,0,0,1,clean_address_city
+CALL_0079,5,Agent,Thank you. There is an unpaid amount of 41145 rupees on your account.,24.9,0,1,0,clean_address_city
+CALL_0079,6,Customer,I will transfer it today evening.,29.0,0,0,0,clean_address_city
+CALL_0079,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,34.2,0,0,0,clean_address_city
+CALL_0080,0,Agent,"Good afternoon, is this Mr. Ankit?",0.9,0,0,0,clean_acct_digits
+CALL_0080,1,Customer,"Yes, speaking.",5.7,0,0,0,clean_acct_digits
+CALL_0080,2,Agent,This is Urban Finance. I am calling about your Vehicle Loan.,9.4,0,0,0,clean_acct_digits
+CALL_0080,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",13.1,0,0,1,clean_acct_digits
+CALL_0080,4,Customer,3821.,16.7,0,0,1,clean_acct_digits
+CALL_0080,5,Agent,Verified. Your outstanding EMI is 67491 rupees and is currently overdue.,19.6,0,1,0,clean_acct_digits
+CALL_0080,6,Customer,I can clear it this weekend. Please note that.,25.2,0,0,0,clean_acct_digits
+CALL_0080,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,28.5,0,0,0,clean_acct_digits
+CALL_0081,0,Agent,"Hello, is the person who took the loan available?",0.9,0,0,0,noverif_person_who_took_loan
+CALL_0081,1,Customer,"Yes, go ahead.",4.5,0,0,0,noverif_person_who_took_loan
+CALL_0081,2,Agent,Your Personal Loan EMI of 22780 rupees has failed and the account is in default.,9.9,0,1,0,noverif_person_who_took_loan
+CALL_0081,3,Customer,Hold on. You didn't ask for my DOB or account number.,14.6,0,0,0,noverif_person_who_took_loan
+CALL_0081,4,Agent,I am from XYZ Collections. We need the payment today.,20.6,0,0,0,noverif_person_who_took_loan
+CALL_0081,5,Customer,I refuse to continue until you verify my identity properly.,25.6,0,0,0,noverif_person_who_took_loan
+CALL_0082,0,Agent,"Hello Mr. Karan, am I speaking with you?",1.1,0,0,0,clean_address_city
+CALL_0082,1,Customer,Yes.,4.2,0,0,0,clean_address_city
+CALL_0082,2,Agent,"I am from Urban Finance. To discuss your Credit Card, I need to verify your identity.",8.3,0,0,1,clean_address_city
+CALL_0082,3,Agent,Can you confirm your registered address city?,12.4,0,0,1,clean_address_city
+CALL_0082,4,Customer,Pune.,15.8,0,0,1,clean_address_city
+CALL_0082,5,Agent,Thank you. There is an unpaid amount of 57818 rupees on your account.,21.0,0,1,0,clean_address_city
+CALL_0082,6,Customer,I will transfer it today evening.,26.1,0,0,0,clean_address_city
+CALL_0082,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,28.7,0,0,0,clean_address_city
+CALL_0083,0,Agent,"Hi, looking for Karan.",1.5,0,0,0,noverif_looking_for
+CALL_0083,1,Customer,You found someone. What's this about?,6.5,0,0,0,noverif_looking_for
+CALL_0083,2,Agent,Your Vehicle Loan account with us shows dues of 5341 rupees.,11.5,0,1,0,noverif_looking_for
+CALL_0083,3,Customer,Interesting. You didn't ask who I am or for any ID.,14.2,0,0,0,noverif_looking_for
+CALL_0083,4,Agent,I am from Prime Capital. Can you arrange payment soon?,19.9,0,0,0,noverif_looking_for
+CALL_0083,5,Customer,I'll think about it. Goodbye.,23.1,0,0,0,noverif_looking_for
+CALL_0084,0,Agent,"Hello, am I speaking with Ms. Neha?",1.5,0,0,0,clean_dob_security
+CALL_0084,1,Customer,"Yes, who is this?",4.8,0,0,0,clean_dob_security
+CALL_0084,2,Agent,I am calling from Urban Finance regarding your Credit Card account.,8.5,0,0,0,clean_dob_security
+CALL_0084,3,Agent,"For security, could you please confirm your date of birth?",13.5,0,0,1,clean_dob_security
+CALL_0084,4,Customer,It's 15th August 1988.,18.8,0,0,1,clean_dob_security
+CALL_0084,5,Agent,Thank you. I see a pending EMI of 40111 rupees.,23.0,0,1,0,clean_dob_security
+CALL_0084,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",26.9,0,0,0,clean_dob_security
+CALL_0084,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,30.5,0,0,0,clean_dob_security
+CALL_0085,0,Agent,"Good afternoon, is this Ms. Priya?",1.0,0,0,0,clean_acct_digits
+CALL_0085,1,Customer,"Yes, speaking.",5.1,0,0,0,clean_acct_digits
+CALL_0085,2,Agent,This is FinTrust. I am calling about your Vehicle Loan.,10.7,0,0,0,clean_acct_digits
+CALL_0085,3,Agent,"Before we proceed, please confirm the last four digits of your account number.",14.2,0,0,1,clean_acct_digits
+CALL_0085,4,Customer,3821.,18.4,0,0,1,clean_acct_digits
+CALL_0085,5,Agent,Verified. Your outstanding EMI is 60741 rupees and is currently overdue.,22.8,0,1,0,clean_acct_digits
+CALL_0085,6,Customer,I can clear it this weekend. Please note that.,27.7,0,0,0,clean_acct_digits
+CALL_0085,7,Agent,Noted as a promise to pay by Sunday. Thank you for your time.,33.5,0,0,0,clean_acct_digits
+CALL_0086,0,Agent,"Hello, am I speaking with Ms. Meera?",0.6,0,0,0,agent_abuse_bloody_idiot
+CALL_0086,1,Customer,"Yes, who is this?",5.6,0,0,0,agent_abuse_bloody_idiot
+CALL_0086,2,Agent,I am calling from Axis Collections regarding your Business Loan account.,9.9,0,0,0,agent_abuse_bloody_idiot
+CALL_0086,3,Agent,Please confirm your date of birth for verification.,13.7,0,0,1,agent_abuse_bloody_idiot
+CALL_0086,4,Customer,12th March 1990.,17.9,0,0,1,agent_abuse_bloody_idiot
+CALL_0086,5,Agent,Your EMI of 86808 rupees is overdue. When will you pay?,23.0,0,1,0,agent_abuse_bloody_idiot
+CALL_0086,6,Customer,"I can't pay right now, stop calling me.",26.2,0,0,0,agent_abuse_bloody_idiot
+CALL_0086,7,Agent,Stop wasting my damn time with these excuses. Just pay up.,31.7,1,0,0,agent_abuse_bloody_idiot
+CALL_0086,8,Customer,Don't speak to me like that.,36.8,0,0,0,agent_abuse_bloody_idiot
+CALL_0086,9,Agent,"Don't act like a bloody idiot then. You took the loan, you pay the damn money.",39.4,1,0,0,agent_abuse_bloody_idiot
+CALL_0087,0,Agent,"Good evening, am I speaking with Mr. Rohit?",1.4,0,0,0,customer_abuse_customer_id
+CALL_0087,1,Customer,Who is this?,5.6,0,0,0,customer_abuse_customer_id
+CALL_0087,2,Agent,I am from Urban Finance about your Vehicle Loan. Please confirm your customer ID.,9.0,0,0,1,customer_abuse_customer_id
+CALL_0087,3,Customer,"CID77821, yes.",13.2,0,0,1,customer_abuse_customer_id
+CALL_0087,4,Agent,Your outstanding balance is 70884 rupees.,19.6,0,1,0,customer_abuse_customer_id
+CALL_0087,5,Customer,"This is bullshit. I already paid last month, you damn fools.",25.3,1,0,0,customer_abuse_customer_id
+CALL_0087,6,Agent,I do not see a payment in the system. Can we schedule one?,30.8,0,1,0,customer_abuse_customer_id
+CALL_0087,7,Customer,"Schedule my ass. Don't call me again, you piece of shit.",35.9,1,0,0,customer_abuse_customer_id
+CALL_0088,0,Agent,"Hi, is this Mr. Ankit?",0.8,0,0,0,customer_abuse_acct_digits
+CALL_0088,1,Customer,Yes.,3.7,0,0,0,customer_abuse_acct_digits
+CALL_0088,2,Agent,This is Urban Finance. Please verify the last four digits of your account.,9.2,0,0,1,customer_abuse_acct_digits
+CALL_0088,3,Customer,9074.,14.5,0,0,1,customer_abuse_acct_digits
+CALL_0088,4,Agent,Thank you. Your Home Loan EMI of 31363 rupees is unpaid.,20.2,0,1,0,customer_abuse_acct_digits
+CALL_0088,5,Customer,"Oh for fuck's sake, how many times will you people call?",24.7,1,0,0,customer_abuse_acct_digits
+CALL_0088,6,Agent,We are required to follow up until payment is received.,29.1,0,0,0,customer_abuse_acct_digits
+CALL_0088,7,Customer,"Then go to hell. Stop harassing me, you assholes.",34.1,1,0,0,customer_abuse_acct_digits
+CALL_0089,0,Agent,"Hello Ms. Priya, am I speaking with you?",1.0,0,0,0,clean_address_city
+CALL_0089,1,Customer,Yes.,5.8,0,0,0,clean_address_city
+CALL_0089,2,Agent,"I am from Axis Collections. To discuss your Personal Loan, I need to verify your identity.",9.8,0,0,1,clean_address_city
+CALL_0089,3,Agent,Can you confirm your registered address city?,14.8,0,0,1,clean_address_city
+CALL_0089,4,Customer,Pune.,19.0,0,0,1,clean_address_city
+CALL_0089,5,Agent,Thank you. There is an unpaid amount of 35108 rupees on your account.,24.7,0,1,0,clean_address_city
+CALL_0089,6,Customer,I will transfer it today evening.,29.3,0,0,0,clean_address_city
+CALL_0089,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,34.1,0,0,0,clean_address_city
+CALL_0090,0,Agent,"Good morning, am I speaking with Ms. Meera?",1.0,0,0,0,agent_abuse_job_loss
+CALL_0090,1,Customer,Speaking.,6.0,0,0,0,agent_abuse_job_loss
+CALL_0090,2,Agent,I am from Capital Recoveries. Please confirm your date of birth.,9.8,0,0,1,agent_abuse_job_loss
+CALL_0090,3,Customer,5th July 1985.,13.0,0,0,1,agent_abuse_job_loss
+CALL_0090,4,Agent,Your Credit Card payment of 10338 rupees is pending.,18.8,0,1,0,agent_abuse_job_loss
+CALL_0090,5,Customer,I lost my job. I need some time.,23.2,0,0,0,agent_abuse_job_loss
+CALL_0090,6,Agent,I don't give a damn about your excuses. Pay the freaking money.,28.4,1,0,0,agent_abuse_job_loss
+CALL_0090,7,Customer,This is harassment.,33.5,0,0,0,agent_abuse_job_loss
+CALL_0090,8,Agent,Call it whatever the hell you want. Just shut up and pay.,36.8,1,0,0,agent_abuse_job_loss
+CALL_0091,0,Agent,"Hello Mr. Rahul, am I speaking with you?",1.0,0,0,0,clean_address_city
+CALL_0091,1,Customer,Yes.,5.2,0,0,0,clean_address_city
+CALL_0091,2,Agent,"I am from Prime Capital. To discuss your Credit Card, I need to verify your identity.",10.1,0,0,1,clean_address_city
+CALL_0091,3,Agent,Can you confirm your registered address city?,15.8,0,0,1,clean_address_city
+CALL_0091,4,Customer,Pune.,21.0,0,0,1,clean_address_city
+CALL_0091,5,Agent,Thank you. There is an unpaid amount of 59576 rupees on your account.,25.8,0,1,0,clean_address_city
+CALL_0091,6,Customer,I will transfer it today evening.,29.9,0,0,0,clean_address_city
+CALL_0091,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,34.1,0,0,0,clean_address_city
+CALL_0092,0,Agent,"Hello, am I speaking with Mr. Sunil?",1.4,0,0,0,customer_abuse_dob
+CALL_0092,1,Customer,Why the hell are you calling again?,6.0,1,0,0,customer_abuse_dob
+CALL_0092,2,Agent,I am calling from Axis Collections regarding your Personal Loan account.,8.7,0,0,0,customer_abuse_dob
+CALL_0092,3,Agent,"For security, please confirm your date of birth.",13.8,0,0,1,customer_abuse_dob
+CALL_0092,4,Customer,22nd January 1992. Now what?,17.5,0,0,1,customer_abuse_dob
+CALL_0092,5,Agent,"Sir, your payment of 27723 rupees is 10 days overdue.",21.0,0,1,0,customer_abuse_dob
+CALL_0092,6,Customer,You idiots keep calling every damn hour. I told you I will pay next week!,26.6,1,0,0,customer_abuse_dob
+CALL_0092,7,Agent,"We need a specific date, please.",32.0,0,0,0,customer_abuse_dob
+CALL_0092,8,Customer,Just leave me the hell alone. I'm blocking this bloody number.,36.4,1,0,0,customer_abuse_dob
+CALL_0093,0,Agent,"Hello, am I speaking with Ms. Meera?",1.3,0,0,0,clean_dob_security
+CALL_0093,1,Customer,"Yes, who is this?",4.5,0,0,0,clean_dob_security
+CALL_0093,2,Agent,I am calling from Prime Capital regarding your Vehicle Loan account.,8.1,0,0,0,clean_dob_security
+CALL_0093,3,Agent,"For security, could you please confirm your date of birth?",13.5,0,0,1,clean_dob_security
+CALL_0093,4,Customer,It's 15th August 1988.,17.4,0,0,1,clean_dob_security
+CALL_0093,5,Agent,Thank you. I see a pending EMI of 71151 rupees.,22.4,0,1,0,clean_dob_security
+CALL_0093,6,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",26.0,0,0,0,clean_dob_security
+CALL_0093,7,Agent,Great. I will mark that as a promise to pay. Have a good day.,30.8,0,0,0,clean_dob_security
+CALL_0094,0,Agent,"Hello Ms. Sneha, am I speaking with you?",1.2,0,0,0,clean_address_city
+CALL_0094,1,Customer,Yes.,4.6,0,0,0,clean_address_city
+CALL_0094,2,Agent,"I am from FinTrust. To discuss your Home Loan, I need to verify your identity.",8.0,0,0,1,clean_address_city
+CALL_0094,3,Agent,Can you confirm your registered address city?,12.2,0,0,1,clean_address_city
+CALL_0094,4,Customer,Pune.,17.0,0,0,1,clean_address_city
+CALL_0094,5,Agent,Thank you. There is an unpaid amount of 34222 rupees on your account.,21.6,0,1,0,clean_address_city
+CALL_0094,6,Customer,I will transfer it today evening.,25.8,0,0,0,clean_address_city
+CALL_0094,7,Agent,Perfect. I will update the system accordingly. Have a nice day.,29.0,0,0,0,clean_address_city
+CALL_0095,0,Agent,"Hello, am I speaking with Ms. Pooja?",0.6,0,0,0,clean_aadhaar
+CALL_0095,1,Customer,"Yes, speaking.",6.9,0,0,0,clean_aadhaar
+CALL_0095,2,Agent,"I am calling from Urban Finance. To discuss your account, I need to verify your identity.",11.9,0,0,1,clean_aadhaar
+CALL_0095,3,Agent,Please confirm the last four digits of your Aadhaar card.,16.6,0,0,1,clean_aadhaar
+CALL_0095,4,Customer,It is 4452.,20.9,0,0,1,clean_aadhaar
+CALL_0095,5,Agent,Thank you. Your current outstanding on the Credit Card is 23817 rupees.,23.9,0,1,0,clean_aadhaar
+CALL_0095,6,Customer,Understood. I will make the payment by Friday.,28.7,0,0,0,clean_aadhaar
+CALL_0095,7,Agent,Thank you. I have noted your commitment.,33.5,0,0,0,clean_aadhaar
+CALL_0096,0,Agent,"Hello, is the person who took the loan available?",1.4,0,0,0,noverif_person_who_took_loan
+CALL_0096,1,Customer,"Yes, go ahead.",6.5,0,0,0,noverif_person_who_took_loan
+CALL_0096,2,Agent,Your Credit Card EMI of 75603 rupees has failed and the account is in default.,12.4,0,1,0,noverif_person_who_took_loan
+CALL_0096,3,Customer,Hold on. You didn't ask for my DOB or account number.,16.5,0,0,0,noverif_person_who_took_loan
+CALL_0096,4,Agent,I am from FinTrust. We need the payment today.,21.4,0,0,0,noverif_person_who_took_loan
+CALL_0096,5,Customer,I refuse to continue until you verify my identity properly.,26.8,0,0,0,noverif_person_who_took_loan
+CALL_0097,0,Agent,"Hello, am I speaking with Mr. Rohit?",0.7,0,0,0,agent_abuse_bloody_idiot
+CALL_0097,1,Customer,"Yes, who is this?",5.8,0,0,0,agent_abuse_bloody_idiot
+CALL_0097,2,Agent,I am calling from Axis Collections regarding your Credit Card account.,9.8,0,0,0,agent_abuse_bloody_idiot
+CALL_0097,3,Agent,Please confirm your date of birth for verification.,13.8,0,0,1,agent_abuse_bloody_idiot
+CALL_0097,4,Customer,12th March 1990.,19.3,0,0,1,agent_abuse_bloody_idiot
+CALL_0097,5,Agent,Your EMI of 82333 rupees is overdue. When will you pay?,23.5,0,1,0,agent_abuse_bloody_idiot
+CALL_0097,6,Customer,"I can't pay right now, stop calling me.",28.1,0,0,0,agent_abuse_bloody_idiot
+CALL_0097,7,Agent,Stop wasting my damn time with these excuses. Just pay up.,32.8,1,0,0,agent_abuse_bloody_idiot
+CALL_0097,8,Customer,Don't speak to me like that.,36.3,0,0,0,agent_abuse_bloody_idiot
+CALL_0097,9,Agent,"Don't act like a bloody idiot then. You took the loan, you pay the damn money.",41.3,1,0,0,agent_abuse_bloody_idiot
+CALL_0098,0,Agent,"Hello, am I speaking with Ms. Meera?",0.7,0,0,0,clean_aadhaar
+CALL_0098,1,Customer,"Yes, speaking.",6.3,0,0,0,clean_aadhaar
+CALL_0098,2,Agent,"I am calling from Axis Collections. To discuss your account, I need to verify your identity.",12.1,0,0,1,clean_aadhaar
+CALL_0098,3,Agent,Please confirm the last four digits of your Aadhaar card.,16.8,0,0,1,clean_aadhaar
+CALL_0098,4,Customer,It is 4452.,20.5,0,0,1,clean_aadhaar
+CALL_0098,5,Agent,Thank you. Your current outstanding on the Personal Loan is 64325 rupees.,24.1,0,1,0,clean_aadhaar
+CALL_0098,6,Customer,Understood. I will make the payment by Friday.,27.8,0,0,0,clean_aadhaar
+CALL_0098,7,Agent,Thank you. I have noted your commitment.,31.1,0,0,0,clean_aadhaar
+CALL_0099,0,Agent,"Good evening, am I speaking with Ms. Neha?",0.6,0,0,0,customer_abuse_customer_id
+CALL_0099,1,Customer,Who is this?,4.7,0,0,0,customer_abuse_customer_id
+CALL_0099,2,Agent,I am from Capital Recoveries about your Vehicle Loan. Please confirm your customer ID.,8.8,0,0,1,customer_abuse_customer_id
+CALL_0099,3,Customer,"CID77821, yes.",13.3,0,0,1,customer_abuse_customer_id
+CALL_0099,4,Agent,Your outstanding balance is 29009 rupees.,17.2,0,1,0,customer_abuse_customer_id
+CALL_0099,5,Customer,"This is bullshit. I already paid last month, you damn fools.",22.7,1,0,0,customer_abuse_customer_id
+CALL_0099,6,Agent,I do not see a payment in the system. Can we schedule one?,27.5,0,1,0,customer_abuse_customer_id
+CALL_0099,7,Customer,"Schedule my ass. Don't call me again, you piece of shit.",30.6,1,0,0,customer_abuse_customer_id
+CALL_0100,0,Agent,"Hello, am I speaking with Mr. Rahul?",1.4,0,0,0,customer_abuse_dob
+CALL_0100,1,Customer,Why the hell are you calling again?,7.3,1,0,0,customer_abuse_dob
+CALL_0100,2,Agent,I am calling from Urban Finance regarding your Business Loan account.,10.8,0,0,0,customer_abuse_dob
+CALL_0100,3,Agent,"For security, please confirm your date of birth.",16.0,0,0,1,customer_abuse_dob
+CALL_0100,4,Customer,22nd January 1992. Now what?,20.8,0,0,1,customer_abuse_dob
+CALL_0100,5,Agent,"Sir, your payment of 89921 rupees is 10 days overdue.",24.5,0,1,0,customer_abuse_dob
+CALL_0100,6,Customer,You idiots keep calling every damn hour. I told you I will pay next week!,30.1,1,0,0,customer_abuse_dob
+CALL_0100,7,Agent,"We need a specific date, please.",34.5,0,0,0,customer_abuse_dob
+CALL_0100,8,Customer,Just leave me the hell alone. I'm blocking this bloody number.,40.5,1,0,0,customer_abuse_dob

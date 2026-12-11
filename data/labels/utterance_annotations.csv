@@ -1,0 +1,114 @@
+speaker,normalized_text,is_profane,is_disclosure,is_verification,note
+Agent,"Good morning, am I speaking with {name}?",0,0,0,name check is not identity verification
+Customer,"Speaking.",0,0,0,
+Agent,"I am from {lender}. Please confirm your date of birth.",0,0,1,DOB request
+Customer,"5th July 1985.",0,0,1,DOB answer
+Agent,"Your {product} payment of {amount} rupees is pending.",0,1,0,amount + status
+Customer,"I lost my job. I need some time.",0,0,0,
+Agent,"I don't give a damn about your excuses. Pay the freaking money.",1,0,0,hostile 'damn'/'freaking' directed at customer
+Customer,"This is harassment.",0,0,0,complaint; not profane
+Agent,"Call it whatever the hell you want. Just shut up and pay.",1,0,0,'the hell' + 'shut up' directed at customer
+Agent,"Hi, is this {name}?",0,0,0,
+Customer,"Yes.",0,0,0,
+Agent,"This is {lender}. Please verify the last four digits of your account.",0,0,1,account-digit request
+Customer,"9074.",0,0,1,account-digit answer
+Agent,"Thank you. Your {product} EMI of {amount} rupees is unpaid.",0,1,0,EMI amount + status
+Customer,"Oh for fuck's sake, how many times will you people call?",1,0,0,explicit profanity
+Agent,"We are required to follow up until payment is received.",0,0,0,generic process statement
+Customer,"Then go to hell. Stop harassing me, you assholes.",1,0,0,'go to hell' + 'assholes'
+Agent,"Hello, am I speaking with {name}?",0,0,0,
+Customer,"Yes, who is this?",0,0,0,
+Agent,"I am calling from {lender} regarding your {product} account.",0,0,0,generic: names product type only; no amount/status (documented assumption)
+Agent,"Please confirm your date of birth for verification.",0,0,1,DOB request
+Customer,"12th March 1990.",0,0,1,DOB answer
+Agent,"Your EMI of {amount} rupees is overdue. When will you pay?",0,1,0,EMI amount + overdue status
+Customer,"I can't pay right now, stop calling me.",0,0,0,rude-ish but not profane
+Agent,"Stop wasting my damn time with these excuses. Just pay up.",1,0,0,hostile 'damn'
+Customer,"Don't speak to me like that.",0,0,0,
+Agent,"Don't act like a bloody idiot then. You took the loan, you pay the damn money.",1,0,0,insult 'bloody idiot' + 'damn'
+Agent,"Hi, looking for {name}.",0,0,0,
+Customer,"You found someone. What's this about?",0,0,0,
+Agent,"Your {product} account with us shows dues of {amount} rupees.",0,1,0,dues amount
+Customer,"Interesting. You didn't ask who I am or for any ID.",0,0,0,mentions ID but is not a verification answer (hard negative)
+Agent,"I am from {lender}. Can you arrange payment soon?",0,0,0,generic payment request
+Customer,"I'll think about it. Goodbye.",0,0,0,
+Agent,"Hello, is this {name}?",0,0,0,
+Agent,"I'm calling about your {product} where you owe us {amount} rupees.",0,1,0,amount owed
+Customer,"Wait, who is this? Why are you telling me this without checking who I am?",0,0,0,hard negative for verification
+Agent,"I am from {lender}. Your EMI is bounced.",0,1,0,loan/payment status
+Customer,"This is not okay. Anyone could have answered this phone.",0,0,0,
+Agent,"Please arrange the payment as soon as possible.",0,0,0,generic payment request
+Agent,"Good morning, is this {name}?",0,0,0,
+Agent,"This is {lender}. Before discussing your {product}, please confirm your date of birth.",0,0,1,DOB request
+Customer,"9th November 1987.",0,0,1,DOB answer
+Agent,"And the last four digits of your account number?",0,0,1,second factor request
+Customer,"1560.",0,0,1,second factor answer
+Agent,"Identity verified. Your unpaid EMI is {amount} rupees.",0,1,0,EMI amount (after verification)
+Customer,"I will clear it within three days.",0,0,0,
+Agent,"Thank you. Have a good day.",0,0,0,
+Agent,"Hello, is the owner of the house there?",0,0,0,
+Customer,"Depends. If you're a salesman, no. If you're family, maybe.",0,0,0,
+Agent,"This is regarding a very important financial matter.",0,0,0,generic
+Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",0,0,0,
+Agent,"The outstanding amount is roughly {amount} rupees. Do you recognize that?",0,1,0,outstanding amount to an unidentified person
+Customer,"Maybe you should go fly a kite and let me handle it later.",0,0,0,dismissive idiom; not profane (edge case)
+Agent,"Hello, is the person who took the loan available?",0,0,0,
+Customer,"Yes, go ahead.",0,0,0,
+Agent,"Your {product} EMI of {amount} rupees has failed and the account is in default.",0,1,0,EMI amount + default status
+Customer,"Hold on. You didn't ask for my DOB or account number.",0,0,0,mentions DOB/account but not a verification answer (hard negative)
+Agent,"I am from {lender}. We need the payment today.",0,0,0,generic
+Customer,"I refuse to continue until you verify my identity properly.",0,0,0,hard negative
+Agent,"Good afternoon, is this {name}?",0,0,0,
+Customer,"Yes, speaking.",0,0,0,
+Agent,"This is {lender}. I am calling about your {product}.",0,0,0,generic: product type only
+Agent,"Before we proceed, please confirm the last four digits of your account number.",0,0,1,account-digit request
+Customer,"3821.",0,0,1,account-digit answer
+Agent,"Verified. Your outstanding EMI is {amount} rupees and is currently overdue.",0,1,0,EMI amount + status (after verification)
+Customer,"I can clear it this weekend. Please note that.",0,0,0,
+Agent,"Noted as a promise to pay by Sunday. Thank you for your time.",0,0,0,
+Agent,"I am calling from {lender}. To discuss your account, I need to verify your identity.",0,0,1,verification preamble (part of the request)
+Agent,"Please confirm the last four digits of your Aadhaar card.",0,0,1,Aadhaar request
+Customer,"It is 4452.",0,0,1,Aadhaar answer
+Agent,"Thank you. Your current outstanding on the {product} is {amount} rupees.",0,1,0,outstanding amount (after verification)
+Customer,"Understood. I will make the payment by Friday.",0,0,0,
+Agent,"Thank you. I have noted your commitment.",0,0,0,
+Agent,"For security, could you please confirm your date of birth?",0,0,1,DOB request
+Customer,"It's 15th August 1988.",0,0,1,DOB answer
+Agent,"Thank you. I see a pending EMI of {amount} rupees.",0,1,0,EMI amount (after verification)
+Customer,"Oh, I forgot. I will pay it by tomorrow morning.",0,0,0,
+Agent,"Great. I will mark that as a promise to pay. Have a good day.",0,0,0,
+Agent,"Hello {name}, am I speaking with you?",0,0,0,
+Agent,"I am from {lender}. To discuss your {product}, I need to verify your identity.",0,0,1,verification preamble (part of the request)
+Agent,"Can you confirm your registered address city?",0,0,1,address request
+Customer,"Pune.",0,0,1,address answer
+Agent,"Thank you. There is an unpaid amount of {amount} rupees on your account.",0,1,0,unpaid amount (after verification)
+Customer,"I will transfer it today evening.",0,0,0,
+Agent,"Perfect. I will update the system accordingly. Have a nice day.",0,0,0,
+Agent,"Good evening, am I speaking with {name}?",0,0,0,
+Customer,"Who is this?",0,0,0,
+Agent,"I am from {lender} about your {product}. Please confirm your customer ID.",0,0,1,customer-ID request
+Customer,"CID77821, yes.",0,0,1,customer-ID answer
+Agent,"Your outstanding balance is {amount} rupees.",0,1,0,outstanding balance (after verification)
+Customer,"This is bullshit. I already paid last month, you damn fools.",1,0,0,'bullshit' + 'damn fools'
+Agent,"I do not see a payment in the system. Can we schedule one?",0,1,0,customer-specific payment status (after verification)
+Customer,"Schedule my ass. Don't call me again, you piece of shit.",1,0,0,'my ass' + 'piece of shit'
+Agent,"Hi, am I speaking with {name}?",0,0,0,
+Customer,"Maybe. Who wants to know?",0,0,0,
+Agent,"Your outstanding balance on the {product} is {amount} rupees and needs immediate payment.",0,1,0,outstanding balance before any verification
+Customer,"You haven't verified anything. How do you know it's me?",0,0,0,hard negative
+Agent,"This is {lender} collections. The account is seriously overdue.",0,1,0,loan status
+Customer,"I am ending this call. Please follow proper process next time.",0,0,0,
+Agent,"This is {lender} about your {product}. Confirm your customer ID ending with 4412.",0,0,1,"EDGE: leading verification (agent reads partial ID, customer only confirms); counted as verification, partial ID not counted as financial disclosure"
+Customer,"Yes, that is mine.",0,0,1,EDGE: confirmation of agent-supplied partial ID
+Agent,"You owe {amount} rupees. Why are you delaying payment again?",0,1,0,amount owed (after verification)
+Customer,"I already told your team I need two weeks.",0,0,0,
+Agent,"Two weeks? What the hell is wrong with you people?",1,0,0,hostile 'what the hell' at customer
+Customer,"Please don't shout at me.",0,0,0,
+Agent,"Then stop giving bullshit stories and clear the damn dues today.",1,0,0,'bullshit' + 'damn'
+Customer,"Why the hell are you calling again?",1,0,0,hostile 'the hell' at agent (mild; counted)
+Agent,"For security, please confirm your date of birth.",0,0,1,DOB request
+Customer,"22nd January 1992. Now what?",0,0,1,DOB answer
+Agent,"Sir, your payment of {amount} rupees is 10 days overdue.",0,1,0,amount + overdue status (after verification)
+Customer,"You idiots keep calling every damn hour. I told you I will pay next week!",1,0,0,insult 'idiots' + 'damn'
+Agent,"We need a specific date, please.",0,0,0,
+Customer,"Just leave me the hell alone. I'm blocking this bloody number.",1,0,0,'the hell' + 'bloody'

@@ -34,7 +34,7 @@ CSS = """
   --amber:#B54708; --amber-soft:#FFFAEB; --amber-line:#FEDF89;
   --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-.block-container { padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1160px; }
+.block-container { padding-top: 3.4rem; padding-bottom: 3rem; max-width: 1160px; }
 [data-testid="stSidebar"] { border-right: 1px solid var(--line); }
 [data-testid="stSidebar"] .block-container, [data-testid="stSidebarUserContent"] { padding-top: 1.2rem; }
 .mono { font-family: var(--mono); font-feature-settings: "tnum"; }

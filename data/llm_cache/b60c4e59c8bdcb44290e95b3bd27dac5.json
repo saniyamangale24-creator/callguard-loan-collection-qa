@@ -1,0 +1,25 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1004,
+  "output_tokens": 64,
+  "latency_ms": 4595.572200138122,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Neither the agent nor the customer used profanity or insults.",
+  "agent": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.99
+  },
+  "customer": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.95
+  }
+ },
+ "raw": "{\"agent\": {\"present\": false, \"evidence_turns\": [], \"confidence\": 0.99}, \"customer\": {\"present\": false, \"evidence_turns\": [], \"confidence\": 0.95}, \"rationale\": \"Neither the agent nor the customer used profanity or insults.\"}"
+}

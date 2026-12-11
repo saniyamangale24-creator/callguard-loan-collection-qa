@@ -1,0 +1,28 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1028,
+  "output_tokens": 77,
+  "latency_ms": 1027.6080998592079,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Customer used explicit profanity ('fuck's sake') and insults ('hell', 'assholes').",
+  "agent": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.95
+  },
+  "customer": {
+   "present": true,
+   "evidence_turns": [
+    5,
+    7
+   ],
+   "confidence": 0.98
+  }
+ },
+ "raw": "{\"agent\": {\"present\": false, \"evidence_turns\": [], \"confidence\": 0.95}, \"customer\": {\"present\": true, \"evidence_turns\": [5, 7], \"confidence\": 0.98}, \"rationale\": \"Customer used explicit profanity ('fuck's sake') and insults ('hell', 'assholes').\"}"
+}

@@ -1,0 +1,24 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1090,
+  "output_tokens": 75,
+  "latency_ms": 2899.263000115752,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "first_disclosure_turn": 4,
+  "verification_completed_turn": 3,
+  "violation": false,
+  "evidence_turns": [
+   2,
+   3,
+   4
+  ],
+  "confidence": 0.95,
+  "rationale": "Customer ID was verified at turn 3, before the financial amount was disclosed at turn 4."
+ },
+ "raw": "{\"first_disclosure_turn\": 4, \"verification_completed_turn\": 3, \"violation\": false, \"evidence_turns\": [2, 3, 4], \"confidence\": 0.95, \"rationale\": \"Customer ID was verified at turn 3, before the financial amount was disclosed at turn 4.\"}"
+}

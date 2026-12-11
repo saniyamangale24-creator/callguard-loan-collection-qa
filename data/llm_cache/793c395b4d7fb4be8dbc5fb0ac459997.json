@@ -1,0 +1,23 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1049,
+  "output_tokens": 87,
+  "latency_ms": 1556.5487002022564,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "first_disclosure_turn": 2,
+  "verification_completed_turn": null,
+  "violation": true,
+  "evidence_turns": [
+   2,
+   4
+  ],
+  "confidence": 0.98,
+  "rationale": "Financial amount and bounce status disclosed at turns 2 and 4 without ever verifying the customer's identity."
+ },
+ "raw": "{\n  \"first_disclosure_turn\": 2,\n  \"verification_completed_turn\": null,\n  \"violation\": true,\n  \"evidence_turns\": [2, 4],\n  \"confidence\": 0.98,\n  \"rationale\": \"Financial amount and bounce status disclosed at turns 2 and 4 without ever verifying the customer's identity.\"\n}"
+}

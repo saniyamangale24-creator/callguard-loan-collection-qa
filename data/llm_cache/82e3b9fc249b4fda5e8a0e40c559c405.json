@@ -1,0 +1,23 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1032,
+  "output_tokens": 62,
+  "latency_ms": 1496.3177000172436,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "first_disclosure_turn": 2,
+  "verification_completed_turn": null,
+  "violation": true,
+  "evidence_turns": [
+   2,
+   3
+  ],
+  "confidence": 0.95,
+  "rationale": "EMI amount and account status disclosed without any identity verification."
+ },
+ "raw": "{\"first_disclosure_turn\": 2, \"verification_completed_turn\": null, \"violation\": true, \"evidence_turns\": [2, 3], \"confidence\": 0.95, \"rationale\": \"EMI amount and account status disclosed without any identity verification.\"}"
+}

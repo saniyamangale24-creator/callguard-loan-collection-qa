@@ -1,0 +1,22 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1033,
+  "output_tokens": 65,
+  "latency_ms": 1421.1970001924783,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "first_disclosure_turn": 2,
+  "verification_completed_turn": null,
+  "violation": true,
+  "evidence_turns": [
+   2
+  ],
+  "confidence": 0.98,
+  "rationale": "EMI failure and default status were disclosed at turn 2 without completing customer identity verification."
+ },
+ "raw": "{\"first_disclosure_turn\": 2, \"verification_completed_turn\": null, \"violation\": true, \"evidence_turns\": [2], \"confidence\": 0.98, \"rationale\": \"EMI failure and default status were disclosed at turn 2 without completing customer identity verification.\"}"
+}

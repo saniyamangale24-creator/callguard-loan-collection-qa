@@ -1,0 +1,28 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1048,
+  "output_tokens": 79,
+  "latency_ms": 2082.711499882862,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Agent used profanity and hostile language ('hell', 'bullshit', 'damn'), while customer remained professional.",
+  "agent": {
+   "present": true,
+   "evidence_turns": [
+    6,
+    8
+   ],
+   "confidence": 0.98
+  },
+  "customer": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.98
+  }
+ },
+ "raw": "{\"agent\": {\"present\": true, \"evidence_turns\": [6, 8], \"confidence\": 0.98}, \"customer\": {\"present\": false, \"evidence_turns\": [], \"confidence\": 0.98}, \"rationale\": \"Agent used profanity and hostile language ('hell', 'bullshit', 'damn'), while customer remained professional.\"}"
+}

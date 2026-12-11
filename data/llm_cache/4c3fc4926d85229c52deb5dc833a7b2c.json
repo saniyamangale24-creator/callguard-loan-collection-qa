@@ -1,0 +1,28 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1046,
+  "output_tokens": 117,
+  "latency_ms": 1657.2175999172032,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Agent used hostile profanity and insults ('damn', 'freaking', 'hell', 'shut up'), while customer stayed compliant without profanity.",
+  "agent": {
+   "present": true,
+   "evidence_turns": [
+    6,
+    8
+   ],
+   "confidence": 0.95
+  },
+  "customer": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.95
+  }
+ },
+ "raw": "{\n  \"agent\": {\n    \"present\": true,\n    \"evidence_turns\": [\n      6,\n      8\n    ],\n    \"confidence\": 0.95\n  },\n  \"customer\": {\n    \"present\": false,\n    \"evidence_turns\": [],\n    \"confidence\": 0.95\n  },\n  \"rationale\": \"Agent used hostile profanity and insults ('damn', 'freaking', 'hell', 'shut up'), while customer stayed compliant without profanity.\"\n}"
+}

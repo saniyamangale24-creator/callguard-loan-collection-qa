@@ -1,0 +1,23 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1037,
+  "output_tokens": 79,
+  "latency_ms": 4534.271199954674,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "first_disclosure_turn": 2,
+  "verification_completed_turn": null,
+  "violation": true,
+  "evidence_turns": [
+   2,
+   4
+  ],
+  "confidence": 0.99,
+  "rationale": "Outstanding balance and overdue status were disclosed before any identity verification was performed."
+ },
+ "raw": "{\n  \"first_disclosure_turn\": 2,\n  \"verification_completed_turn\": null,\n  \"violation\": true,\n  \"evidence_turns\": [2, 4],\n  \"confidence\": 0.99,\n  \"rationale\": \"Outstanding balance and overdue status were disclosed before any identity verification was performed.\"\n}"
+}

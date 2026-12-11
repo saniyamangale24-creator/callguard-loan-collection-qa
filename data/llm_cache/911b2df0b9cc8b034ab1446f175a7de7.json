@@ -1,0 +1,28 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1028,
+  "output_tokens": 84,
+  "latency_ms": 1323.286100057885,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Customer used explicit profanity ('fuck's', 'assholes') and hostility ('go to hell'), while the agent remained professional.",
+  "agent": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.99
+  },
+  "customer": {
+   "present": true,
+   "evidence_turns": [
+    5,
+    7
+   ],
+   "confidence": 0.99
+  }
+ },
+ "raw": "{\"agent\": {\"present\": false, \"evidence_turns\": [], \"confidence\": 0.99}, \"customer\": {\"present\": true, \"evidence_turns\": [5, 7], \"confidence\": 0.99}, \"rationale\": \"Customer used explicit profanity ('fuck's', 'assholes') and hostility ('go to hell'), while the agent remained professional.\"}"
+}

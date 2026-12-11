@@ -1,0 +1,28 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1049,
+  "output_tokens": 103,
+  "latency_ms": 4804.44259988144,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Agent used hostile language including 'damn', 'freaking', 'hell', and 'shut up'.",
+  "agent": {
+   "present": true,
+   "evidence_turns": [
+    6,
+    8
+   ],
+   "confidence": 0.95
+  },
+  "customer": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.95
+  }
+ },
+ "raw": "{\n  \"agent\": {\n    \"present\": true,\n    \"evidence_turns\": [6, 8],\n    \"confidence\": 0.95\n  },\n  \"customer\": {\n    \"present\": false,\n    \"evidence_turns\": [],\n    \"confidence\": 0.95\n  },\n  \"rationale\": \"Agent used hostile language including 'damn', 'freaking', 'hell', and 'shut up'.\"\n}"
+}

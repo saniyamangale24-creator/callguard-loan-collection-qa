@@ -1,0 +1,23 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1033,
+  "output_tokens": 69,
+  "latency_ms": 1506.7505999468267,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "first_disclosure_turn": 2,
+  "verification_completed_turn": null,
+  "violation": true,
+  "evidence_turns": [
+   2,
+   3
+  ],
+  "confidence": 0.95,
+  "rationale": "Credit Card EMI and default status disclosed at turn 2 before any identity verification was completed."
+ },
+ "raw": "{\"first_disclosure_turn\": 2, \"verification_completed_turn\": null, \"violation\": true, \"evidence_turns\": [2, 3], \"confidence\": 0.95, \"rationale\": \"Credit Card EMI and default status disclosed at turn 2 before any identity verification was completed.\"}"
+}

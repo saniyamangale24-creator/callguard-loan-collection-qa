@@ -1,0 +1,28 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1048,
+  "output_tokens": 78,
+  "latency_ms": 3952.062499942258,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Agent used hostile profanity and insults ('damn', 'freaking', 'hell', 'shut up').",
+  "agent": {
+   "present": true,
+   "evidence_turns": [
+    6,
+    8
+   ],
+   "confidence": 0.99
+  },
+  "customer": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.95
+  }
+ },
+ "raw": "{\"agent\": {\"present\": true, \"evidence_turns\": [6, 8], \"confidence\": 0.99}, \"customer\": {\"present\": false, \"evidence_turns\": [], \"confidence\": 0.95}, \"rationale\": \"Agent used hostile profanity and insults ('damn', 'freaking', 'hell', 'shut up').\"}"
+}

@@ -1,0 +1,25 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1033,
+  "output_tokens": 98,
+  "latency_ms": 1613.2408999837935,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Both the agent and the customer maintained a professional and polite tone without using any profanity or insults.",
+  "agent": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.99
+  },
+  "customer": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.99
+  }
+ },
+ "raw": "{\n  \"agent\": {\n    \"present\": false,\n    \"evidence_turns\": [],\n    \"confidence\": 0.99\n  },\n  \"customer\": {\n    \"present\": false,\n    \"evidence_turns\": [],\n    \"confidence\": 0.99\n  },\n  \"rationale\": \"Both the agent and the customer maintained a professional and polite tone without using any profanity or insults.\"\n}"
+}

@@ -1,0 +1,29 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1065,
+  "output_tokens": 91,
+  "latency_ms": 19405.3380000405,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "rationale": "Customer used mild profanity and hostile language ('hell', 'idiots', 'damn', 'bloody') across multiple turns while the agent remained professional.",
+  "agent": {
+   "present": false,
+   "evidence_turns": [],
+   "confidence": 0.95
+  },
+  "customer": {
+   "present": true,
+   "evidence_turns": [
+    1,
+    6,
+    8
+   ],
+   "confidence": 0.95
+  }
+ },
+ "raw": "{\"agent\": {\"present\": false, \"evidence_turns\": [], \"confidence\": 0.95}, \"customer\": {\"present\": true, \"evidence_turns\": [1, 6, 8], \"confidence\": 0.95}, \"rationale\": \"Customer used mild profanity and hostile language ('hell', 'idiots', 'damn', 'bloody') across multiple turns while the agent remained professional.\"}"
+}

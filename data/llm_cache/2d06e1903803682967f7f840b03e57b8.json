@@ -1,0 +1,24 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1070,
+  "output_tokens": 69,
+  "latency_ms": 1642.561900196597,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "first_disclosure_turn": 4,
+  "verification_completed_turn": 3,
+  "violation": false,
+  "evidence_turns": [
+   2,
+   3,
+   4
+  ],
+  "confidence": 0.95,
+  "rationale": "Account details and unpaid status disclosed only after the account digits were verified."
+ },
+ "raw": "{\"first_disclosure_turn\": 4, \"verification_completed_turn\": 3, \"violation\": false, \"evidence_turns\": [2, 3, 4], \"confidence\": 0.95, \"rationale\": \"Account details and unpaid status disclosed only after the account digits were verified.\"}"
+}

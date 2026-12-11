@@ -1,0 +1,24 @@
+{
+ "info": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1083,
+  "output_tokens": 68,
+  "latency_ms": 945.9772000554949,
+  "cached": false,
+  "attempts": 1
+ },
+ "parsed": {
+  "first_disclosure_turn": 5,
+  "verification_completed_turn": 4,
+  "violation": false,
+  "evidence_turns": [
+   3,
+   4,
+   5
+  ],
+  "confidence": 0.95,
+  "rationale": "Identity verified via date of birth before the EMI amount was disclosed."
+ },
+ "raw": "{\"first_disclosure_turn\": 5, \"verification_completed_turn\": 4, \"violation\": false, \"evidence_turns\": [3, 4, 5], \"confidence\": 0.95, \"rationale\": \"Identity verified via date of birth before the EMI amount was disclosed.\"}"
+}
